@@ -1,0 +1,89 @@
+table DimTimeInterval
+	lineageTag: c8b37fc3-7cb4-4544-ae3c-b1eab3506f05
+
+	column IntervalKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d09383e9-3a1e-4d74-aab0-bd45880aceb8
+		summarizeBy: none
+		sourceColumn: IntervalKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column IntervalStart
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 97fdbb71-7d63-4854-841c-50aaf7108c62
+		summarizeBy: none
+		sourceColumn: IntervalStart
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column IntervalEnd
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: f45fde5e-168d-4569-8958-0582261e449a
+		summarizeBy: none
+		sourceColumn: IntervalEnd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Hour
+		dataType: int64
+		formatString: 0
+		lineageTag: f4305c77-519f-4023-9784-19396da28dde
+		summarizeBy: sum
+		sourceColumn: Hour
+
+		annotation SummarizationSetBy = Automatic
+
+	column Minute
+		dataType: int64
+		formatString: 0
+		lineageTag: 95a74100-4c1d-40c1-83fe-45e6e6f00f60
+		summarizeBy: sum
+		sourceColumn: Minute
+
+		annotation SummarizationSetBy = Automatic
+
+	column TimeBand
+		dataType: string
+		lineageTag: 71b8ef13-7138-4581-b0e3-d1d656f70fff
+		summarizeBy: none
+		sourceColumn: TimeBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShiftBand
+		dataType: string
+		lineageTag: 7eb16cbe-2c46-45c0-9586-9fc5bfe11339
+		summarizeBy: none
+		sourceColumn: ShiftBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column IntervalLabel
+		dataType: string
+		lineageTag: 5fdfda3c-55cf-4c52-8fdc-51405405d0d4
+		summarizeBy: none
+		sourceColumn: IntervalLabel
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimTimeInterval = m
+		mode: import
+		queryGroup: Dim_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Dimensions\DimTimeInterval.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"IntervalKey", Int64.Type}, {"IntervalStart", type time}, {"IntervalEnd", type time}, {"Hour", Int64.Type}, {"Minute", Int64.Type}, {"TimeBand", type text}, {"ShiftBand", type text}, {"IntervalLabel", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

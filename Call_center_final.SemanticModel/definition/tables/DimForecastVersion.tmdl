@@ -1,0 +1,65 @@
+table DimForecastVersion
+	lineageTag: 1b13bd98-15e1-453e-8073-7fe4345f422e
+
+	column ForecastVersionID
+		dataType: string
+		lineageTag: 0cb4d1a6-d478-4850-be53-26c8cae7f26f
+		summarizeBy: none
+		sourceColumn: ForecastVersionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ForecastVersionName
+		dataType: string
+		lineageTag: c7c1aacb-d4ee-4ae0-91b4-dea6b3da4d57
+		summarizeBy: none
+		sourceColumn: ForecastVersionName
+
+		annotation SummarizationSetBy = Automatic
+
+	column VersionCode
+		dataType: string
+		lineageTag: 7e6aba58-b93b-4959-9b0f-5c879bf529f1
+		summarizeBy: none
+		sourceColumn: VersionCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		dataType: int64
+		formatString: 0
+		lineageTag: cb414531-1005-42fc-bb63-14c430f00376
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 559f7179-8de0-4914-9928-763136b82cb2
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column CreationCadence
+		dataType: string
+		lineageTag: 5031b279-0086-4551-becf-5b69a6c863ee
+		summarizeBy: none
+		sourceColumn: CreationCadence
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimForecastVersion = m
+		mode: import
+		queryGroup: Dim_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Dimensions\DimForecastVersion.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"ForecastVersionID", type text}, {"ForecastVersionName", type text}, {"VersionCode", type text}, {"SortOrder", Int64.Type}, {"Description", type text}, {"CreationCadence", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,214 @@
+table FactQA
+	lineageTag: b8c40135-2bc7-45fa-8bfd-be4bbdc405ba
+
+	column AuditID
+		dataType: string
+		lineageTag: 589bbf7f-4eda-448e-a5d0-f4021ebd9b11
+		summarizeBy: none
+		sourceColumn: AuditID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InteractionID
+		dataType: string
+		lineageTag: 211bae54-7104-4bb2-ab97-ad79ebae56e9
+		summarizeBy: none
+		sourceColumn: InteractionID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: string
+		isHidden
+		lineageTag: 520db547-8a30-4693-94f5-2b5736c4e87b
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignID
+		dataType: string
+		isHidden
+		lineageTag: 26df7ae0-fdd5-42ea-919c-94314b3a241e
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column AuditDate
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: b2d2346e-c7ed-40de-9a8a-2695ffb8c024
+		summarizeBy: none
+		sourceColumn: AuditDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column AuditDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 76d74716-1569-4c98-892f-a8854559c1a7
+		summarizeBy: count
+		sourceColumn: AuditDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AuditorID
+		dataType: string
+		lineageTag: 6983005f-5c3c-4196-a71a-6373c155ba9f
+		summarizeBy: none
+		sourceColumn: AuditorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AuditType
+		dataType: string
+		lineageTag: b7914741-2c60-4e1c-b2d6-97d0366b2758
+		summarizeBy: none
+		sourceColumn: AuditType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ApplicableChecklistPoints
+		dataType: int64
+		formatString: 0
+		lineageTag: ebaa1509-2e96-4c80-873c-fcb2dc72c2e1
+		summarizeBy: sum
+		sourceColumn: ApplicableChecklistPoints
+
+		annotation SummarizationSetBy = Automatic
+
+	column EarnedChecklistPoints
+		dataType: int64
+		formatString: 0
+		lineageTag: 3dbf235a-d7fa-4ee2-9edb-528a78dcd4ca
+		summarizeBy: sum
+		sourceColumn: EarnedChecklistPoints
+
+		annotation SummarizationSetBy = Automatic
+
+	column QA_Score
+		dataType: double
+		lineageTag: 0380db9a-eaa8-436d-8d6d-ac82661f4872
+		summarizeBy: sum
+		sourceColumn: QA_Score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CriticalErrorFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 42eeab19-feec-4f59-a943-50caedb2649e
+		summarizeBy: sum
+		sourceColumn: CriticalErrorFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ComplianceFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: fd7c7fba-28b2-44d1-a347-0413d4010adf
+		summarizeBy: sum
+		sourceColumn: ComplianceFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmpathyScore
+		dataType: int64
+		formatString: 0
+		lineageTag: 1acc71f9-631c-4229-928f-a9b5cf4d151e
+		summarizeBy: sum
+		sourceColumn: EmpathyScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResolutionScore
+		dataType: int64
+		formatString: 0
+		lineageTag: 77979f0d-2949-47b9-abcb-624d773a8ae0
+		summarizeBy: sum
+		sourceColumn: ResolutionScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcessAdherenceScore
+		dataType: int64
+		formatString: 0
+		lineageTag: 2dd326fc-8bce-4f22-8a27-82b57d29b9ce
+		summarizeBy: sum
+		sourceColumn: ProcessAdherenceScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocumentationScore
+		dataType: int64
+		formatString: 0
+		lineageTag: df114a27-3e34-4cef-8da5-516559790cf4
+		summarizeBy: sum
+		sourceColumn: DocumentationScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column FeedbackCategory
+		dataType: string
+		lineageTag: 14f7f505-ceeb-4a17-bbb1-1757393cd785
+		summarizeBy: none
+		sourceColumn: FeedbackCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoachingRequiredFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 03fd5676-8769-46eb-b17d-d155dc9a464e
+		summarizeBy: sum
+		sourceColumn: CoachingRequiredFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoachingCompletedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 26a5c17f-ebb6-43ce-ad45-b3909ec1d45a
+		summarizeBy: sum
+		sourceColumn: CoachingCompletedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoachingCompletedDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a09597bc-0c65-4227-adb6-1f4c13e8b0ed
+		summarizeBy: none
+		sourceColumn: CoachingCompletedDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition FactQA = m
+		mode: import
+		queryGroup: Fact_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Facts\FactQA.csv"), [Delimiter = ",", Columns = 21, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"AuditID", type text}, {"InteractionID", type text}, {"EmployeeID", type text}, {"CampaignID", type text}, {"AuditDate", type date}, {"AuditDateKey", Int64.Type}, {"AuditorID", type text}, {"AuditType", type text}, {"ApplicableChecklistPoints", Int64.Type}, {"EarnedChecklistPoints", Int64.Type}, {"QA_Score", type number}, {"CriticalErrorFlag", Int64.Type}, {"ComplianceFlag", Int64.Type}, {"EmpathyScore", Int64.Type}, {"ResolutionScore", Int64.Type}, {"ProcessAdherenceScore", Int64.Type}, {"DocumentationScore", Int64.Type}, {"FeedbackCategory", type text}, {"CoachingRequiredFlag", Int64.Type}, {"CoachingCompletedFlag", Int64.Type}, {"CoachingCompletedDate", type date}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

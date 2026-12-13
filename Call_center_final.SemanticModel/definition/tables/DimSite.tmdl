@@ -1,0 +1,84 @@
+table DimSite
+	lineageTag: 0134b4f0-a833-48c8-8bcf-e077dffd051e
+
+	column SiteID
+		dataType: string
+		lineageTag: ad1f3b7d-9abf-4bd5-b669-11fbc1dd9b88
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteName
+		dataType: string
+		lineageTag: 3722bb29-1b24-4ef6-8f20-a5f32afc9e14
+		summarizeBy: none
+		sourceColumn: SiteName
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: d10a6f79-3e31-4a36-aa9d-ceee1af99bd4
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Governorate
+		dataType: string
+		lineageTag: d1b33e5c-43da-4e45-adb2-cacf5ed3b38e
+		summarizeBy: none
+		sourceColumn: Governorate
+
+		annotation SummarizationSetBy = Automatic
+
+	column OpenDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b70f490a-c8a9-4b1b-a50f-f6b5fc597b26
+		summarizeBy: none
+		sourceColumn: OpenDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Seats
+		dataType: int64
+		formatString: 0
+		lineageTag: a5ad3bef-b967-43bc-949b-de17fc3172ea
+		summarizeBy: none
+		sourceColumn: Seats
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteType
+		dataType: string
+		lineageTag: ffc14c2d-0c93-48cd-b9b1-11e74d515aac
+		summarizeBy: none
+		sourceColumn: SiteType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Timezone
+		dataType: string
+		lineageTag: 4f48fd0f-811f-48ea-8146-fa6bcf238c86
+		summarizeBy: none
+		sourceColumn: Timezone
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSite = m
+		mode: import
+		queryGroup: Dim_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Dimensions\DimSite.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"SiteID", type text}, {"SiteName", type text}, {"City", type text}, {"Governorate", type text}, {"OpenDate", type date}, {"Seats", Int64.Type}, {"SiteType", type text}, {"Timezone", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

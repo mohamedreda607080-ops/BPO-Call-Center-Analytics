@@ -1,0 +1,242 @@
+table DimAgent
+	lineageTag: cc357f18-ac2b-4053-a900-629d0b51dfb0
+
+	column EmployeeID
+		dataType: string
+		lineageTag: d13787eb-ef85-4607-aaf5-26eb945ddaef
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeName
+		dataType: string
+		lineageTag: 22302ab3-be24-47b5-bbe2-9f495ee46e08
+		summarizeBy: none
+		sourceColumn: EmployeeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: c03b9dd7-258d-4bbc-b9a4-6ab247ffa5ff
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column HireDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b380bfc8-e925-46d8-b245-a0fa75306ed5
+		summarizeBy: none
+		sourceColumn: HireDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TerminationDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 12bdc50c-a3ab-456e-a572-6d14976e7942
+		summarizeBy: none
+		sourceColumn: TerminationDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EmploymentStatus
+		dataType: string
+		lineageTag: 08e1c65a-fdb2-49d4-a9dd-3893bf186764
+		summarizeBy: none
+		sourceColumn: EmploymentStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobTitle
+		dataType: string
+		lineageTag: bf2a1159-7013-48a1-8816-ac808f436f3a
+		summarizeBy: none
+		sourceColumn: JobTitle
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobLevel
+		dataType: string
+		lineageTag: 6eccce5f-6e90-4ab9-998a-22b03e1bab3b
+		summarizeBy: none
+		sourceColumn: JobLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteID
+		dataType: string
+		lineageTag: 57b9ec03-289e-497e-8aab-4c733e848b24
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 7b69f32b-019a-43e6-bac9-33c14e91d638
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrimaryCampaignID
+		dataType: string
+		lineageTag: 96a70c64-ecdd-43a1-b3df-f8c797f3af31
+		summarizeBy: none
+		sourceColumn: PrimaryCampaignID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Language
+		dataType: string
+		lineageTag: 7c518a93-17c6-4416-9a59-1eb63b33e529
+		summarizeBy: none
+		sourceColumn: Language
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShiftID
+		dataType: string
+		lineageTag: 997bdd4b-521f-4f64-b895-727aa38e8c73
+		summarizeBy: none
+		sourceColumn: ShiftID
+
+		annotation SummarizationSetBy = Automatic
+
+	column TeamLeaderID
+		dataType: string
+		lineageTag: 189f6fd8-4bb8-4940-8d6e-002e756c7281
+		summarizeBy: none
+		sourceColumn: TeamLeaderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupervisorID
+		dataType: string
+		lineageTag: 03ca8106-06f7-48ba-912e-535c6ee6562a
+		summarizeBy: none
+		sourceColumn: SupervisorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthlySalaryEGP
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a7a0564-b636-4135-b647-457ccac0ad67
+		summarizeBy: sum
+		sourceColumn: MonthlySalaryEGP
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContractType
+		dataType: string
+		lineageTag: fdef7192-97de-4230-badc-1fba90bb342a
+		summarizeBy: none
+		sourceColumn: ContractType
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmploymentType
+		dataType: string
+		lineageTag: a6fa84cb-68f5-475b-98ef-270f704fe65a
+		summarizeBy: none
+		sourceColumn: EmploymentType
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrainingCompletionDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ec526571-a1d8-4f1e-a145-c20da3cdfa6c
+		summarizeBy: none
+		sourceColumn: TrainingCompletionDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column NestingStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: de18c989-6c37-4545-88a1-eee9f2158bf1
+		summarizeBy: none
+		sourceColumn: NestingStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProductionStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9012f1c2-3731-4a6f-95f6-6cd9825c2404
+		summarizeBy: none
+		sourceColumn: ProductionStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EmployeeTenureDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 8b3aba75-ab10-4074-a966-055b811279c9
+		summarizeBy: sum
+		sourceColumn: EmployeeTenureDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeTenureBand
+		dataType: string
+		lineageTag: dc5b74a0-f751-4e7c-bc8b-4d870590484f
+		summarizeBy: none
+		sourceColumn: EmployeeTenureBand
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsBillable
+		dataType: int64
+		formatString: 0
+		lineageTag: aa49bb13-175c-4871-bfe0-f31df2cddb03
+		summarizeBy: sum
+		sourceColumn: IsBillable
+
+		annotation SummarizationSetBy = Automatic
+
+	column AttritionReason
+		dataType: string
+		lineageTag: 18940c75-e9b6-4322-b8c1-7862717e7ab6
+		summarizeBy: none
+		sourceColumn: AttritionReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column AttritionType
+		dataType: string
+		lineageTag: f5c6f852-e5dc-4a64-8c7f-20c156636d80
+		summarizeBy: none
+		sourceColumn: AttritionType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimAgent = m
+		mode: import
+		queryGroup: Dim_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Dimensions\DimAgent.csv"), [Delimiter = ",", Columns = 26, Encoding = 65001]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"EmployeeID", type text}, {"EmployeeName", type text}, {"Gender", type text}, {"HireDate", type date}, {"TerminationDate", type date}, {"EmploymentStatus", type text}, {"JobTitle", type text}, {"JobLevel", type text}, {"SiteID", type text}, {"Department", type text}, {"PrimaryCampaignID", type text}, {"Language", type text}, {"ShiftID", type text}, {"TeamLeaderID", type text}, {"SupervisorID", type text}, {"MonthlySalaryEGP", Int64.Type}, {"ContractType", type text}, {"EmploymentType", type text}, {"TrainingCompletionDate", type date}, {"NestingStartDate", type date}, {"ProductionStartDate", type date}, {"EmployeeTenureDays", Int64.Type}, {"EmployeeTenureBand", type text}, {"IsBillable", Int64.Type}, {"AttritionReason", type text}, {"AttritionType", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

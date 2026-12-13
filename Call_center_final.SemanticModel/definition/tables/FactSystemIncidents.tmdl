@@ -1,0 +1,95 @@
+table FactSystemIncidents
+	lineageTag: 62053f22-7b98-4d55-8806-2f7c2cc48e73
+
+	column IncidentRowID
+		dataType: int64
+		formatString: 0
+		lineageTag: 5357e13f-0417-401b-a5cf-4357c656bafb
+		summarizeBy: count
+		sourceColumn: IncidentRowID
+
+		annotation SummarizationSetBy = Automatic
+
+	column IncidentID
+		dataType: string
+		lineageTag: 806306de-a6ab-4f89-b0df-c0d81707c258
+		summarizeBy: none
+		sourceColumn: IncidentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteID
+		dataType: string
+		lineageTag: a688e9b0-f9ee-4a8c-b412-0f6cfe6d9f81
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignID
+		dataType: string
+		isHidden
+		lineageTag: 5cfd1700-c65c-4610-bbc0-00c0a6201d8b
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartTimestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9d8255e6-66ca-41e0-b43f-c4f0c7ac5d0d
+		summarizeBy: none
+		sourceColumn: StartTimestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndTimestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2a9fc18f-6892-4e79-851b-0cd65d27cafc
+		summarizeBy: none
+		sourceColumn: EndTimestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column DurationMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 81f31281-8a62-4e16-b086-db428316af96
+		summarizeBy: sum
+		sourceColumn: DurationMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Scope
+		dataType: string
+		lineageTag: f5bfa2ee-f969-41ee-87a1-cef5b9d49f60
+		summarizeBy: none
+		sourceColumn: Scope
+
+		annotation SummarizationSetBy = Automatic
+
+	column RootCause
+		dataType: string
+		lineageTag: be24276e-54f9-4e24-adcd-ee554c386108
+		summarizeBy: none
+		sourceColumn: RootCause
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSystemIncidents = m
+		mode: import
+		queryGroup: Fact_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Facts\FactSystemIncidents.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"IncidentRowID", Int64.Type}, {"IncidentID", type text}, {"SiteID", type text}, {"CampaignID", type text}, {"StartTimestamp", type datetime}, {"EndTimestamp", type datetime}, {"DurationMinutes", Int64.Type}, {"Scope", type text}, {"RootCause", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

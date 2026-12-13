@@ -1,0 +1,155 @@
+table FactAttendance
+	lineageTag: f78ef55a-d0a6-46a6-9815-94f6d8ee30c4
+
+	column AttendanceID
+		dataType: string
+		lineageTag: 4e998877-4f45-458d-846e-a33bc6e9a734
+		summarizeBy: none
+		sourceColumn: AttendanceID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: string
+		lineageTag: e0ee9cd2-0e17-4240-ad40-672895978ca3
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 27fb4e73-d805-4a02-a89c-fa342c3c5d0b
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduleID
+		dataType: string
+		lineageTag: 904be75b-5dda-41d8-b49a-617012a18659
+		summarizeBy: none
+		sourceColumn: ScheduleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledStart
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 59da2a68-48c4-4448-96ad-0c046ad95f26
+		summarizeBy: none
+		sourceColumn: ScheduledStart
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualLogin
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 00d0d8b1-502d-4efa-a5ce-517659571441
+		summarizeBy: none
+		sourceColumn: ActualLogin
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledEnd
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: fc287dd7-1fc8-4345-b220-b1b4176207c8
+		summarizeBy: none
+		sourceColumn: ScheduledEnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualLogout
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 38a60b1b-eb70-45c7-adf8-bcc9d4f56eb1
+		summarizeBy: none
+		sourceColumn: ActualLogout
+
+		annotation SummarizationSetBy = Automatic
+
+	column LateMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 49e90fdb-dd28-4a45-b3c3-972424965a17
+		summarizeBy: sum
+		sourceColumn: LateMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column EarlyLogoutMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: f49dc0d0-f52a-43a7-b528-02110682657c
+		summarizeBy: sum
+		sourceColumn: EarlyLogoutMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column AbsenceFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 3c2cf099-da03-44ce-8e47-0b17cb1c72e0
+		summarizeBy: sum
+		sourceColumn: AbsenceFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column AbsenceType
+		dataType: string
+		lineageTag: dea8ea8c-191d-400e-8db1-f3676ef238e9
+		summarizeBy: none
+		sourceColumn: AbsenceType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ApprovedLeaveFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: ac259910-fc34-46f8-837f-3ac48adbd0e1
+		summarizeBy: sum
+		sourceColumn: ApprovedLeaveFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnplannedAbsenceFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 5bcf60ca-ff03-4db2-bba2-2d380bbb60ca
+		summarizeBy: sum
+		sourceColumn: UnplannedAbsenceFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column OvertimeMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: cf317cd1-b602-431c-8a9d-adcc6003ae15
+		summarizeBy: sum
+		sourceColumn: OvertimeMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column AttendanceStatus
+		dataType: string
+		lineageTag: 7423969f-a1ff-4802-bf34-bdb96f561d00
+		summarizeBy: none
+		sourceColumn: AttendanceStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactAttendance = m
+		mode: import
+		queryGroup: Fact_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Facts\FactAttendance.csv"), [Delimiter = ",", Columns = 16, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"AttendanceID", type text}, {"EmployeeID", type text}, {"DateKey", Int64.Type}, {"ScheduleID", type text}, {"ScheduledStart", type datetime}, {"ActualLogin", type datetime}, {"ScheduledEnd", type datetime}, {"ActualLogout", type datetime}, {"LateMinutes", Int64.Type}, {"EarlyLogoutMinutes", Int64.Type}, {"AbsenceFlag", Int64.Type}, {"AbsenceType", type text}, {"ApprovedLeaveFlag", Int64.Type}, {"UnplannedAbsenceFlag", Int64.Type}, {"OvertimeMinutes", Int64.Type}, {"AttendanceStatus", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,217 @@
+table DimCampaign
+	lineageTag: 26d179dc-f356-4976-800d-3f882a9c2db8
+
+	column CampaignID
+		dataType: string
+		lineageTag: 03c97472-63ee-458f-9b3d-30fdfa92db32
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignName
+		dataType: string
+		lineageTag: c53ddb6a-27bf-4435-9479-77c6328ca3c7
+		summarizeBy: none
+		sourceColumn: CampaignName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClientID
+		dataType: string
+		lineageTag: e9dca3ad-9dfc-4855-8409-27560297ffbc
+		summarizeBy: none
+		sourceColumn: ClientID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignType
+		dataType: string
+		lineageTag: 5502d851-0bad-4558-8517-2b12c0b708a4
+		summarizeBy: none
+		sourceColumn: CampaignType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		isHidden
+		lineageTag: 9d24e339-f5fa-4fc6-9137-b69e5e579137
+		summarizeBy: none
+		sourceColumn: Channel
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Direction
+		dataType: string
+		lineageTag: b2aa2874-ef3a-4867-863d-6c4966a7fece
+		summarizeBy: none
+		sourceColumn: Direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column Language
+		dataType: string
+		lineageTag: cf95caf3-06b0-48b0-98bf-1515c93a7091
+		summarizeBy: none
+		sourceColumn: Language
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteID
+		dataType: string
+		isHidden
+		lineageTag: 3e032e81-405f-4ce4-bed2-8e5b4deb0a36
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OperatingHours
+		dataType: string
+		lineageTag: b3f2792a-fe83-4d53-b29b-fa7cfbe151d8
+		summarizeBy: none
+		sourceColumn: OperatingHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column OperatingDays
+		dataType: string
+		lineageTag: 2da143af-be4a-48a2-a25b-6ca9fca135c1
+		summarizeBy: none
+		sourceColumn: OperatingDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column SkillGroup
+		dataType: string
+		lineageTag: d1415e45-4477-4cd1-8c1e-a3d464ba8e71
+		summarizeBy: none
+		sourceColumn: SkillGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column PriorityLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 693806b7-d9d0-44d6-acef-aea1c372ef9a
+		summarizeBy: sum
+		sourceColumn: PriorityLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column SLA_Target
+		dataType: double
+		lineageTag: 5c6d6c9f-22a5-4da8-965b-12805f631194
+		summarizeBy: sum
+		sourceColumn: SLA_Target
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SLA_ThresholdSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: ee1cfa9e-09fe-4b5b-b5eb-b87d8f4a33cb
+		summarizeBy: sum
+		sourceColumn: SLA_ThresholdSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column AHT_TargetSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 9472bdd3-3e93-420a-b0e7-929106883005
+		summarizeBy: sum
+		sourceColumn: AHT_TargetSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column QA_Target
+		dataType: int64
+		formatString: 0
+		lineageTag: cb371cb4-efb4-4b93-92a5-d10b0cb112b5
+		summarizeBy: sum
+		sourceColumn: QA_Target
+
+		annotation SummarizationSetBy = Automatic
+
+	column FCR_Target
+		dataType: double
+		lineageTag: 8da628a0-b90c-4184-93e5-8dab15d45e56
+		summarizeBy: sum
+		sourceColumn: FCR_Target
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CSAT_Target
+		dataType: double
+		lineageTag: 6d2c48b4-3a7a-4604-ab4f-017c3314f73f
+		summarizeBy: sum
+		sourceColumn: CSAT_Target
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EffectiveStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7e987d68-a181-4b33-a6b8-bab4319d0b50
+		summarizeBy: none
+		sourceColumn: EffectiveStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EffectiveEndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c8f46861-ead4-4d47-b788-1c90422475d7
+		summarizeBy: none
+		sourceColumn: EffectiveEndDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BillingModel
+		dataType: string
+		lineageTag: 2cf6ff14-7ed7-44f7-be67-2b2b46957554
+		summarizeBy: none
+		sourceColumn: BillingModel
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlannedProductionHeadcount
+		dataType: int64
+		formatString: 0
+		lineageTag: 28451be7-84fe-4e70-ae42-2ce7b0fefaee
+		summarizeBy: sum
+		sourceColumn: PlannedProductionHeadcount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimCampaign = m
+		mode: import
+		queryGroup: Dim_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Dimensions\DimCampaign.csv"), [Delimiter = ",", Columns = 22, Encoding = 65001]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"CampaignID", type text}, {"CampaignName", type text}, {"ClientID", type text}, {"CampaignType", type text}, {"Channel", type text}, {"Direction", type text}, {"Language", type text}, {"SiteID", type text}, {"OperatingHours", type text}, {"OperatingDays", type text}, {"SkillGroup", type text}, {"PriorityLevel", Int64.Type}, {"SLA_Target", type number}, {"SLA_ThresholdSeconds", Int64.Type}, {"AHT_TargetSeconds", Int64.Type}, {"QA_Target", Int64.Type}, {"FCR_Target", type number}, {"CSAT_Target", type number}, {"EffectiveStartDate", type date}, {"EffectiveEndDate", type date}, {"BillingModel", type text}, {"PlannedProductionHeadcount", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

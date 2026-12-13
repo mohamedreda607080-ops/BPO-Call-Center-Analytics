@@ -1,0 +1,120 @@
+table DimOutcome
+	lineageTag: d228802f-c857-42e1-96b6-122e09db0904
+
+	column OutcomeCode
+		dataType: string
+		lineageTag: f5883baf-8948-4d5f-a65d-fcbc03553e6b
+		summarizeBy: none
+		sourceColumn: OutcomeCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutcomeName
+		dataType: string
+		lineageTag: 71d8808a-ea15-4eb9-8fd3-bbe3111a63f0
+		summarizeBy: none
+		sourceColumn: OutcomeName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Direction
+		dataType: string
+		lineageTag: 0f1bc36d-6627-487a-9733-a11419fb5dd8
+		summarizeBy: none
+		sourceColumn: Direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column OfferedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 98553511-0261-4928-b1d8-e2f4086c12fe
+		summarizeBy: none
+		sourceColumn: OfferedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnsweredFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ad3376b-bf59-456c-885f-f127934b7b2c
+		summarizeBy: none
+		sourceColumn: AnsweredFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column HandledFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 48436f7b-376b-4ec7-ae7a-8e59a11ab077
+		summarizeBy: none
+		sourceColumn: HandledFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column AbandonedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 766d71a7-56b9-4cfd-af4f-00cdbc545e44
+		summarizeBy: none
+		sourceColumn: AbandonedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShortAbandonedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: ccdbbb7d-166f-41e4-98b5-38dc0afae9d4
+		summarizeBy: none
+		sourceColumn: ShortAbandonedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransferredFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 4fd4b42a-7383-46dd-af4a-3a1a3652a47d
+		summarizeBy: none
+		sourceColumn: TransferredFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResolvedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: e3216709-de67-4f64-9cf8-098db6e325f4
+		summarizeBy: none
+		sourceColumn: ResolvedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillableFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 12581732-6111-443d-a0a4-4d7edd4c56f3
+		summarizeBy: none
+		sourceColumn: BillableFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column Definition
+		dataType: string
+		lineageTag: 5fffb77d-6dc1-4a46-adfe-234addd70852
+		summarizeBy: none
+		sourceColumn: Definition
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimOutcome = m
+		mode: import
+		queryGroup: Dim_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Dimensions\DimOutcome.csv"), [Delimiter = ",", Columns = 12, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"OutcomeCode", type text}, {"OutcomeName", type text}, {"Direction", type text}, {"OfferedFlag", Int64.Type}, {"AnsweredFlag", Int64.Type}, {"HandledFlag", Int64.Type}, {"AbandonedFlag", Int64.Type}, {"ShortAbandonedFlag", Int64.Type}, {"TransferredFlag", Int64.Type}, {"ResolvedFlag", Int64.Type}, {"BillableFlag", Int64.Type}, {"Definition", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

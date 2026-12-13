@@ -1,0 +1,229 @@
+table FactForecast
+	lineageTag: 69b0a0ce-0578-44b0-8e97-e4e65e6b881c
+
+	column ForecastID
+		dataType: string
+		lineageTag: ddbd9d8d-2283-4436-95e7-14c37d422741
+		summarizeBy: none
+		sourceColumn: ForecastID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ForecastVersionID
+		dataType: string
+		lineageTag: 9a5651c0-1338-4e2c-a161-98128c224414
+		summarizeBy: none
+		sourceColumn: ForecastVersionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ForecastCreatedDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 35f6b036-4746-4fae-bc21-66a948f516c2
+		summarizeBy: none
+		sourceColumn: ForecastCreatedDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ForecastForDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6e4cd78f-c5db-41c9-9e77-8acc7e40d047
+		summarizeBy: none
+		sourceColumn: ForecastForDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e91c3d1f-5efd-48cf-aa7f-bf12696a18c0
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IntervalKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c6e73640-8f8a-46cd-a102-d1555186a016
+		summarizeBy: none
+		sourceColumn: IntervalKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClientID
+		dataType: string
+		isHidden
+		lineageTag: 573fb049-2398-49c1-9f50-92916300fd8c
+		summarizeBy: none
+		sourceColumn: ClientID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignID
+		dataType: string
+		isHidden
+		lineageTag: c8f7cc83-7176-42f3-ae23-cbe5dbd6d791
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteID
+		dataType: string
+		isHidden
+		lineageTag: f6f26516-c378-43b1-b3a2-e2aff16868b3
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		isHidden
+		lineageTag: 7a2140d0-db3f-480f-9812-01fcb4b41b51
+		summarizeBy: none
+		sourceColumn: Channel
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ForecastCallsOffered
+		dataType: double
+		lineageTag: acf97dd2-eb33-4da1-901b-13539fc65aae
+		summarizeBy: sum
+		sourceColumn: ForecastCallsOffered
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualCallsOffered
+		dataType: int64
+		formatString: 0
+		lineageTag: 799457b3-8d36-4647-8167-b4e7e47a9daa
+		summarizeBy: sum
+		sourceColumn: ActualCallsOffered
+
+		annotation SummarizationSetBy = Automatic
+
+	column ForecastAHTSeconds
+		dataType: double
+		lineageTag: 95787709-7685-47e5-adb2-74144c22bf88
+		summarizeBy: sum
+		sourceColumn: ForecastAHTSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualAHTSeconds
+		dataType: double
+		lineageTag: 5dea65c7-c77f-471c-9166-94426e6c2fff
+		summarizeBy: sum
+		sourceColumn: ActualAHTSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastRequiredWorkloadSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 9dedc0ae-5933-4ab3-974f-dc51ca2b286f
+		summarizeBy: sum
+		sourceColumn: ForecastRequiredWorkloadSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualWorkloadSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 57b18ede-cefd-4fce-b504-08b8d199314e
+		summarizeBy: sum
+		sourceColumn: ActualWorkloadSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column ForecastRequiredAgents
+		dataType: double
+		lineageTag: f9d03efc-ce2d-474e-a53c-0622a643867f
+		summarizeBy: sum
+		sourceColumn: ForecastRequiredAgents
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PlannedAvailableAgents
+		dataType: double
+		lineageTag: 22eff071-9bc4-42a0-a145-a50fc05b3ac9
+		summarizeBy: sum
+		sourceColumn: PlannedAvailableAgents
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualAvailableAgents
+		dataType: double
+		lineageTag: 8231d730-7c39-484d-afe5-8d643661c807
+		summarizeBy: sum
+		sourceColumn: ActualAvailableAgents
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ForecastShrinkageRate
+		dataType: double
+		lineageTag: ad8fdedf-11a7-4339-8c5c-24e9d904fb01
+		summarizeBy: sum
+		sourceColumn: ForecastShrinkageRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ActualShrinkageRate
+		dataType: double
+		lineageTag: 08960351-e4aa-41d3-bc48-516639fa67a2
+		summarizeBy: sum
+		sourceColumn: ActualShrinkageRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactForecast = m
+		mode: import
+		queryGroup: Fact_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Facts\FactForecast.csv"), [Delimiter = ",", Columns = 21, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"ForecastID", type text}, {"ForecastVersionID", type text}, {"ForecastCreatedDate", type date}, {"ForecastForDate", type date}, {"DateKey", Int64.Type}, {"IntervalKey", Int64.Type}, {"ClientID", type text}, {"CampaignID", type text}, {"SiteID", type text}, {"Channel", type text}, {"ForecastCallsOffered", type number}, {"ActualCallsOffered", Int64.Type}, {"ForecastAHTSeconds", type number}, {"ActualAHTSeconds", type number}, {"ForecastRequiredWorkloadSeconds", Int64.Type}, {"ActualWorkloadSeconds", Int64.Type}, {"ForecastRequiredAgents", type number}, {"PlannedAvailableAgents", type number}, {"ActualAvailableAgents", type number}, {"ForecastShrinkageRate", type number}, {"ActualShrinkageRate", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

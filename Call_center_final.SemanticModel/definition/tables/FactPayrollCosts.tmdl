@@ -1,0 +1,182 @@
+table FactPayrollCosts
+	lineageTag: 8612392c-1d13-4c6d-9ed1-656ff81d2fa4
+
+	column PayrollRecordID
+		dataType: string
+		lineageTag: af7af76b-5512-4ec1-be86-8e5e67cab2da
+		summarizeBy: none
+		sourceColumn: PayrollRecordID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: string
+		isHidden
+		lineageTag: 62aeb3cd-608e-49f3-83da-3363d43da609
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fe27118c-c64b-4a82-9d55-213106a22cf6
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PayrollPeriod
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2700d2d4-543e-4055-92af-588d199b5865
+		summarizeBy: none
+		sourceColumn: PayrollPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column BasicSalaryEGP
+		dataType: double
+		lineageTag: 15c3de4a-57d9-41a4-8c0c-97f2d372f2ab
+		summarizeBy: sum
+		sourceColumn: BasicSalaryEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AllowancesEGP
+		dataType: double
+		lineageTag: 0b1f7f3d-cdcf-45f7-9e1c-43fab085e880
+		summarizeBy: sum
+		sourceColumn: AllowancesEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OvertimeHours
+		dataType: double
+		lineageTag: 50730a3b-11d8-4e8f-9800-cf144cd6f05b
+		summarizeBy: sum
+		sourceColumn: OvertimeHours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OvertimeCostEGP
+		dataType: double
+		lineageTag: cabbfbc7-4d3f-4ab0-873b-f048797265be
+		summarizeBy: sum
+		sourceColumn: OvertimeCostEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EmployerSocialInsuranceEGP
+		dataType: double
+		lineageTag: cbf6a6d9-56ea-4826-9112-35fb213888fd
+		summarizeBy: sum
+		sourceColumn: EmployerSocialInsuranceEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BonusEGP
+		dataType: int64
+		formatString: 0
+		lineageTag: 94b15548-5ad2-4742-9376-da25316281cc
+		summarizeBy: sum
+		sourceColumn: BonusEGP
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrainingCostEGP
+		dataType: int64
+		formatString: 0
+		lineageTag: fb4eea6c-0d65-47cf-adfd-fbc7c5b8fb0f
+		summarizeBy: sum
+		sourceColumn: TrainingCostEGP
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecruitmentCostEGP
+		dataType: int64
+		formatString: 0
+		lineageTag: e7d752a2-3fcc-4ef6-9d66-93addc395644
+		summarizeBy: sum
+		sourceColumn: RecruitmentCostEGP
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalEmployerCostEGP
+		dataType: double
+		lineageTag: a12eb3c7-48e9-41e6-9c2f-1564840374e3
+		summarizeBy: sum
+		sourceColumn: TotalEmployerCostEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CostCenter
+		dataType: string
+		lineageTag: 2fe141d6-bdd0-4f46-aba6-722f6b5586f9
+		summarizeBy: none
+		sourceColumn: CostCenter
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignID
+		dataType: string
+		isHidden
+		lineageTag: 6c91c468-788a-4051-8388-7934e3149cf5
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteID
+		dataType: string
+		lineageTag: 4e16b1db-a8ed-45d8-b320-82214e933df2
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AllocationPercentage
+		dataType: double
+		lineageTag: b8835e71-a77f-405c-a55d-dcd153c28821
+		summarizeBy: sum
+		sourceColumn: AllocationPercentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactPayrollCosts = m
+		mode: import
+		queryGroup: Fact_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Facts\FactPayrollCosts.csv"), [Delimiter = ",", Columns = 17, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"PayrollRecordID", type text}, {"EmployeeID", type text}, {"DateKey", Int64.Type}, {"PayrollPeriod", type date}, {"BasicSalaryEGP", type number}, {"AllowancesEGP", type number}, {"OvertimeHours", type number}, {"OvertimeCostEGP", type number}, {"EmployerSocialInsuranceEGP", type number}, {"BonusEGP", Int64.Type}, {"TrainingCostEGP", Int64.Type}, {"RecruitmentCostEGP", Int64.Type}, {"TotalEmployerCostEGP", type number}, {"CostCenter", type text}, {"CampaignID", type text}, {"SiteID", type text}, {"AllocationPercentage", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

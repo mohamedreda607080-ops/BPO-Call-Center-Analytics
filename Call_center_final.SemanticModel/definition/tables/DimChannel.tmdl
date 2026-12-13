@@ -1,0 +1,84 @@
+table DimChannel
+	lineageTag: b3a25f0d-da9a-4962-b4fa-9d3368c7c088
+
+	column Channel
+		dataType: string
+		lineageTag: 818fc473-bcf8-4f2f-bd79-9e2af6e80254
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column ChannelName
+		dataType: string
+		lineageTag: 5e1c3e47-487a-4658-b04d-4aa5673688d1
+		summarizeBy: none
+		sourceColumn: ChannelName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsRealTime
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e6f202e-2397-4dd6-9a8b-76cf053f1431
+		summarizeBy: none
+		sourceColumn: IsRealTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column AbandonApplicable
+		dataType: int64
+		formatString: 0
+		lineageTag: 568f20b2-c90c-4639-8ac0-0b887cfff73a
+		summarizeBy: none
+		sourceColumn: AbandonApplicable
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxConcurrency
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bceae62-883d-4050-b19a-6d1b0a810d59
+		summarizeBy: none
+		sourceColumn: MaxConcurrency
+
+		annotation SummarizationSetBy = Automatic
+
+	column SLMeasurementBasis
+		dataType: string
+		lineageTag: cbc07e5f-af57-4aa9-b676-3eaed96dfa55
+		summarizeBy: none
+		sourceColumn: SLMeasurementBasis
+
+		annotation SummarizationSetBy = Automatic
+
+	column SurveyEligible
+		dataType: int64
+		formatString: 0
+		lineageTag: 82c99c3e-1e6d-4e92-b837-b0ead13b7e56
+		summarizeBy: none
+		sourceColumn: SurveyEligible
+
+		annotation SummarizationSetBy = Automatic
+
+	column Notes
+		dataType: string
+		lineageTag: 7c6bb535-9d84-47c1-94d0-9bbb21bcf720
+		summarizeBy: none
+		sourceColumn: Notes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimChannel = m
+		mode: import
+		queryGroup: Dim_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Dimensions\DimChannel.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"Channel", type text}, {"ChannelName", type text}, {"IsRealTime", Int64.Type}, {"AbandonApplicable", Int64.Type}, {"MaxConcurrency", Int64.Type}, {"SLMeasurementBasis", type text}, {"SurveyEligible", Int64.Type}, {"Notes", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,196 @@
+table DimDate
+	lineageTag: f5f8552f-adbf-4e08-bb93-3fefa43cd418
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ed0351e8-ef8e-44eb-8e1c-927e24c4b637
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f4330189-e5de-4ab9-af0b-dad4bca9500b
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: bb86458c-9c10-4587-b2b7-af86a1ebb9be
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: eac7fa07-a2f7-4d55-84f9-9e0c42c0a3f7
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: b28193b1-f3ea-437e-bc56-f8b53b31743c
+		summarizeBy: sum
+		sourceColumn: MonthNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: 2b6040bb-e56a-4b5c-97f1-93b4ef568511
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthShort
+		dataType: string
+		lineageTag: 200b2b97-a6e1-4f90-bd3d-6c5ef729fb33
+		summarizeBy: none
+		sourceColumn: MonthShort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3794c846-87de-4874-8566-8e2acc14725e
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column WeekNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: b4b1258f-9a5a-4aab-9dab-5801300143b4
+		summarizeBy: sum
+		sourceColumn: WeekNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayOfWeekNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: a54c4515-6bd0-44f7-ac5b-6aaea8e87927
+		summarizeBy: sum
+		sourceColumn: DayOfWeekNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayName
+		dataType: string
+		lineageTag: cdd40f81-3033-49d0-a450-a9514e870395
+		summarizeBy: none
+		sourceColumn: DayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWeekend
+		dataType: int64
+		formatString: 0
+		lineageTag: 77414db3-bf81-41a0-8da1-b08ead266c2f
+		summarizeBy: sum
+		sourceColumn: IsWeekend
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsEgyptianPublicHoliday
+		dataType: int64
+		formatString: 0
+		lineageTag: f3cf6193-93ce-40fc-8bda-bfd9209a628e
+		summarizeBy: sum
+		sourceColumn: IsEgyptianPublicHoliday
+
+		annotation SummarizationSetBy = Automatic
+
+	column HolidayName
+		dataType: string
+		lineageTag: 3cc87de9-35a5-4af1-b66b-764ecf6efe29
+		summarizeBy: none
+		sourceColumn: HolidayName
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsWorkingDay
+		dataType: int64
+		formatString: 0
+		lineageTag: 34347b85-ac20-414d-93c8-8c1aa9220f92
+		summarizeBy: sum
+		sourceColumn: IsWorkingDay
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsRamadan
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c20a1ef-af94-4bb5-956e-db32eab6f75b
+		summarizeBy: sum
+		sourceColumn: IsRamadan
+
+		annotation SummarizationSetBy = Automatic
+
+	column FinancialPeriod
+		dataType: string
+		lineageTag: f58f83f6-9d9b-4c4c-a2e7-ee067348e4bb
+		summarizeBy: none
+		sourceColumn: FinancialPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 69282cc9-63a1-42d6-bf38-f045aaec04b6
+		summarizeBy: none
+		sourceColumn: MonthStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DayOfMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 294286be-a42a-4122-ac16-7816af373d75
+		summarizeBy: sum
+		sourceColumn: DayOfMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysInMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: abdd11db-1112-482e-86bb-b70f2cddee7c
+		summarizeBy: sum
+		sourceColumn: DaysInMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimDate = m
+		mode: import
+		queryGroup: Dim_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Dimensions\DimDate.csv"), [Delimiter = ",", Columns = 20, Encoding = 65001]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DateKey", Int64.Type}, {"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthNumber", Int64.Type}, {"MonthName", type text}, {"MonthShort", type text}, {"YearMonth", type date}, {"WeekNumber", Int64.Type}, {"DayOfWeekNumber", Int64.Type}, {"DayName", type text}, {"IsWeekend", Int64.Type}, {"IsEgyptianPublicHoliday", Int64.Type}, {"HolidayName", type text}, {"IsWorkingDay", Int64.Type}, {"IsRamadan", Int64.Type}, {"FinancialPeriod", type text}, {"MonthStartDate", type date}, {"DayOfMonth", Int64.Type}, {"DaysInMonth", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

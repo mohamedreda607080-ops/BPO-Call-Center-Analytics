@@ -1,0 +1,159 @@
+table FactCustomerSurvey
+	lineageTag: e6721ab4-9cd1-41ec-b1a8-c579a725b4c0
+
+	measure Measure
+		lineageTag: f46d320c-35bb-4600-bf8f-4b5ba024a7cb
+
+		annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":null}
+
+		annotation 277cc1b9-af89-4597-8e15-cacc25c0886b = To use special characters in a measure name, enclose the entire name in brackets ( [] ) and add a ] to any closing brackets in the name.
+
+	column SurveyID
+		dataType: string
+		lineageTag: 3413118d-16ea-405f-9ac8-a26a569e530b
+		summarizeBy: none
+		sourceColumn: SurveyID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column InteractionID
+		dataType: string
+		lineageTag: dd9a6bc7-c67a-435e-b719-0a1c31036d6a
+		summarizeBy: none
+		sourceColumn: InteractionID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: string
+		isHidden
+		lineageTag: 41fee882-26b2-44e0-bb93-cc36ae7ea45e
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignID
+		dataType: string
+		isHidden
+		lineageTag: 30872acf-7ee4-4d2c-beb9-eb3308a951e0
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SurveyDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d05ac570-8a8c-4a38-841a-61ad6e6cac15
+		summarizeBy: none
+		sourceColumn: SurveyDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column SurveyDateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fb090497-2ea8-40b6-8cd4-6114280a7f57
+		summarizeBy: none
+		sourceColumn: SurveyDateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SurveyChannel
+		dataType: string
+		lineageTag: 6bf1a965-75c2-4d2b-a05e-75d0179f6217
+		summarizeBy: none
+		sourceColumn: SurveyChannel
+
+		annotation SummarizationSetBy = Automatic
+
+	column CSAT_Score
+		dataType: int64
+		formatString: 0
+		lineageTag: 4861b695-e054-47da-9da2-08fa51da9cdc
+		summarizeBy: sum
+		sourceColumn: CSAT_Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column CSAT_SatisfiedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: b058fff0-8055-4e00-b360-21fa4324b6ac
+		summarizeBy: sum
+		sourceColumn: CSAT_SatisfiedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column NPS_Score
+		dataType: int64
+		formatString: 0
+		lineageTag: fbf5178a-fcf4-40db-8cf0-946301e0badf
+		summarizeBy: sum
+		sourceColumn: NPS_Score
+
+		annotation SummarizationSetBy = Automatic
+
+	column NPS_Category
+		dataType: string
+		lineageTag: caa5efa0-e376-4e50-97a7-e7b5af9abdfe
+		summarizeBy: none
+		sourceColumn: NPS_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerEffortScore
+		dataType: int64
+		formatString: 0
+		lineageTag: 610fb1eb-9865-4500-960e-e5794f890e65
+		summarizeBy: sum
+		sourceColumn: CustomerEffortScore
+
+		annotation SummarizationSetBy = Automatic
+
+	column ComplaintFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a609c77-91b3-4fd5-b7a0-3d16560aee35
+		summarizeBy: sum
+		sourceColumn: ComplaintFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column CommentCategory
+		dataType: string
+		lineageTag: 2e87e810-4094-4097-b754-4b91b5e24f73
+		summarizeBy: none
+		sourceColumn: CommentCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactCustomerSurvey = m
+		mode: import
+		queryGroup: Fact_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Facts\FactCustomerSurvey.csv"), [Delimiter = ",", Columns = 14, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"SurveyID", type text}, {"InteractionID", type text}, {"EmployeeID", type text}, {"CampaignID", type text}, {"SurveyDate", type date}, {"SurveyDateKey", Int64.Type}, {"SurveyChannel", type text}, {"CSAT_Score", Int64.Type}, {"CSAT_SatisfiedFlag", Int64.Type}, {"NPS_Score", Int64.Type}, {"NPS_Category", type text}, {"CustomerEffortScore", Int64.Type}, {"ComplaintFlag", Int64.Type}, {"CommentCategory", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

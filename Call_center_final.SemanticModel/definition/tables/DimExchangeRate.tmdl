@@ -1,0 +1,62 @@
+table DimExchangeRate
+	lineageTag: 576dc385-9f32-468d-a3a5-6dad94ad334a
+
+	column DateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 17bf585b-47a3-4ed4-8ec3-0e7b3c5fb7b9
+		summarizeBy: count
+		sourceColumn: DateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9f90ee42-4af1-405c-98fa-a2219769717f
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Currency
+		dataType: string
+		lineageTag: aeecb193-c39b-4759-91a9-447c7f9997d8
+		summarizeBy: none
+		sourceColumn: Currency
+
+		annotation SummarizationSetBy = Automatic
+
+	column EGPPerUnit
+		dataType: double
+		lineageTag: 315df214-f867-43d6-ad35-93e74b6e9bce
+		summarizeBy: sum
+		sourceColumn: EGPPerUnit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RateType
+		dataType: string
+		lineageTag: e269ef89-9e87-4153-bc1c-1fcff2004974
+		summarizeBy: none
+		sourceColumn: RateType
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimExchangeRate = m
+		mode: import
+		queryGroup: Dim_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Dimensions\DimExchangeRate.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"DateKey", Int64.Type}, {"Date", type date}, {"Currency", type text}, {"EGPPerUnit", type number}, {"RateType", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,147 @@
+table DimShift
+	lineageTag: b04f9f3b-6122-4f3b-8495-81da8595b2f2
+
+	column ShiftID
+		dataType: string
+		lineageTag: 541e0240-b8ef-48f8-bfca-6c9d7065ba77
+		summarizeBy: none
+		sourceColumn: ShiftID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShiftName
+		dataType: string
+		lineageTag: 00754a7c-23f7-471f-806b-6464a320beb7
+		summarizeBy: none
+		sourceColumn: ShiftName
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartTime
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: be0f022a-206d-4f92-b9fa-ee603376b8fc
+		summarizeBy: none
+		sourceColumn: StartTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column EndTime
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: eb201a5f-50b1-4e9e-806d-ee6854f4b141
+		summarizeBy: none
+		sourceColumn: EndTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Segment2Start
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: 979f1230-1c1a-4f9e-9fed-d05189e6fd00
+		summarizeBy: none
+		sourceColumn: Segment2Start
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Segment2End
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: d07ccae8-a2b1-4210-95c8-501ca0427071
+		summarizeBy: none
+		sourceColumn: Segment2End
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column IsSplitShift
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f63d86f-f680-464a-b9b3-7e55579162fc
+		summarizeBy: none
+		sourceColumn: IsSplitShift
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndsAtMidnight
+		dataType: int64
+		formatString: 0
+		lineageTag: daa669ae-82b7-4e91-aafe-81ead32395d2
+		summarizeBy: none
+		sourceColumn: EndsAtMidnight
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpanMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: a0497780-0e71-42c4-b448-d3ad83a2cb41
+		summarizeBy: none
+		sourceColumn: SpanMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaidMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c80e05e-12d8-4bc1-9568-e9a4691dc73b
+		summarizeBy: none
+		sourceColumn: PaidMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaidBreakMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: c1607288-89a4-4d53-99ca-d15e1c920dec
+		summarizeBy: none
+		sourceColumn: PaidBreakMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnpaidLunchMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 174acf9a-fd6d-43b9-9aca-4f3f17e16a60
+		summarizeBy: none
+		sourceColumn: UnpaidLunchMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column NightShiftAllowanceFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 789fc514-d0d9-4d2c-970d-d3c2d07ba96b
+		summarizeBy: none
+		sourceColumn: NightShiftAllowanceFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShiftDescription
+		dataType: string
+		lineageTag: ec56ade2-2f6e-469e-96a0-6ee6578d006c
+		summarizeBy: none
+		sourceColumn: ShiftDescription
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimShift = m
+		mode: import
+		queryGroup: Dim_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Dimensions\DimShift.csv"), [Delimiter = ",", Columns = 14, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"ShiftID", type text}, {"ShiftName", type text}, {"StartTime", type time}, {"EndTime", type time}, {"Segment2Start", type time}, {"Segment2End", type time}, {"IsSplitShift", Int64.Type}, {"EndsAtMidnight", Int64.Type}, {"SpanMinutes", Int64.Type}, {"PaidMinutes", Int64.Type}, {"PaidBreakMinutes", Int64.Type}, {"UnpaidLunchMinutes", Int64.Type}, {"NightShiftAllowanceFlag", Int64.Type}, {"ShiftDescription", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,224 @@
+table 'Measure List'
+	lineageTag: a7672911-c0c6-448f-9387-c11924b38b01
+
+	measure 'Call Offered' = ```
+			
+			// inbounded call in 4 channel 
+			//outbounded =0 but use sum dont use calculated beacuse the offerded flag  colum is direct
+			SUM(FactInteractions[OfferedFlag])                     //In bound
+			```
+		formatString: 0.00
+		displayFolder: Operation
+		lineageTag: c89e8f3a-e1e5-4db0-967b-e74ec9ccbd29
+
+	measure 'Answerd Calls' =
+			CALCULATE(
+			                   SUM(FactInteractions[AnsweredFlag] )
+			                   ,KEEPFILTERS(FactInteractions[Direction] ="Inbound")
+			                                                  )         //IN bound
+		formatString: 0
+		displayFolder: Operation
+		lineageTag: 1d260756-35e2-4672-94f4-e58258d25769
+
+	measure 'Handeld Calls' = SUM(FactInteractions[HandledFlag])       // اي مكالمه اتكلمتها   //inbound ,outbound
+		formatString: 0
+		displayFolder: Operation
+		lineageTag: e59e410c-9c55-442b-80b9-459435ae63af
+
+	measure 'Abandon calls' = SUM(FactInteractions[AbandonedFlag])
+		formatString: 0
+		displayFolder: Operation
+		lineageTag: 448febfb-11d9-4a46-b760-a90e1a3454be
+
+	measure 'ShortAbandon calls' = SUM(FactInteractions[ShortAbandonedFlag])
+		formatString: 0
+		displayFolder: Operation
+		lineageTag: 8879be54-9853-46c4-be00-4e5ab3e2593a
+
+	measure 'Abandon Rate %' =
+			DIVIDE([Abandon calls]-[ShortAbandon calls] ,
+			[Call Offered]-[ShortAbandon calls])    //Inbound
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Operation
+		lineageTag: e41c7b3c-acf0-47c0-bc2c-ce9c8496c8c9
+
+	measure 'ASA %' = ```
+			
+			    CALCULATE(
+			        DIVIDE(
+			            CALCULATE(
+			             SUM(FactInteractions[QueueWaitSeconds]) ,
+			             FactInteractions[AnsweredFlag] = 1  
+			        ),
+			        [Answerd Calls] )  ,
+			        KEEPFILTERS( DimChannel[IsRealTime] = 1)  
+			        
+			    )
+			
+			
+			
+			
+			/*ASA (Sec) = CALCULATE(
+			   /* DIVIDE(SUM(FactInteractions[QueueWaitSeconds]), [Answerd Calls]) ,
+			  /* KEEPFILTERS( DimChannel[IsRealTime] = 1)              
+			/*)
+			         //Inbound   voice ,chat ,email , no back office))
+			```
+		displayFolder: Operation
+		lineageTag: 0af2c0d8-55f1-4c0b-b7ad-de144f5adf8a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'AHT (sec)' = Divide(SUM(FactInteractions[HandleSeconds]),[Handeld Calls])    // inbound ,outbound
+		formatString: 0
+		displayFolder: Operation
+		lineageTag: 4e33b581-d618-432d-ac1e-e27530f64e71
+
+		annotation PBI_FormatHint = {"isDecimal":true}
+
+	measure 'FCR %' =
+			
+			CALCULATE(
+			DIVIDE(SUM(FactInteractions[FirstContactResolutionFlag]) ,
+			[Handeld Calls] ),
+			KEEPFILTERS(DimChannel[Channel]<>"backoffice"),
+			KEEPFILTERS(FactInteractions[Direction] ="Inbound")
+			
+			)                                         //Inbound (voice ,caht ,Email , no back officeاجراؤات واوراق خاصه بالعميل  ))))))
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Operation
+		lineageTag: 5b2e1a3f-d985-44a0-8820-815ca339d032
+
+	measure 'SL %' = ```
+			DIVIDE(SUM(FactInteractions[WaitWithinSLFlag]),
+			[Call Offered]-[ShortAbandon calls]
+			 )
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Operation
+		lineageTag: 300a6fae-28cd-4bc0-ba61-664abe57b1bc
+
+	measure 'Forcast WAPE' =
+			SUMX(FactForecast,
+			DIVIDE(ABS(FactForecast[ForecastCallsOffered] -FactForecast[ActualCallsOffered]) ,SUM(FactForecast[ActualCallsOffered])))
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1c557df2-2b93-437c-b15a-914231d102f5
+
+	measure 'Forcast Accurecy' = ```
+			1 - [Forcast WAPE]  
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 27018e50-befe-4671-841c-023001dfd472
+
+	measure 'Schedual Adheriance' =
+			DIVIDE(
+			                           SUM(FactWFMInterval[AdherentSeconds]),
+			                           SUM(FactWFMInterval[ScheduledPaidSeconds]))
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 17d91f47-39e9-41f3-9d9d-8bc2d6ecd69a
+
+	measure Shiranage =
+			1-
+			  DIVIDE(
+			    CALCULATE(
+			     SUM(FactWFMInterval[ActualOnQueueSeconds]),FactWFMInterval[ScheduledPaidSeconds] >0) ,
+			     SUM(FactWFMInterval[ScheduledPaidSeconds])
+			)
+		formatString: #,0.00%;-#,0.00%;#,0.00%
+		lineageTag: 96620861-b17b-4b63-a258-887b81bb0b25
+
+	measure Occupancy = ```
+			DIVIDE(
+			    SUM(FactWFMInterval[TalkSeconds]) +
+			    SUM(FactWFMInterval[HoldSeconds]) +
+			    SUM(FactWFMInterval[ACWSeconds]) ,
+			    SUM(FactWFMInterval[ActualOnQueueSeconds]) 
+			    
+			)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b4f7d977-9b3e-4d98-9ae3-f943dd5baea2
+
+	measure QA_Score = AVERAGE( FactQA[QA_Score] )
+		lineageTag: 34aafbcf-7d89-48ea-8461-6eb682e69b59
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Cirtical Error Rate' = ```
+			DIVIDE( 
+			    SUM (FactQA[CriticalErrorFlag])  ,
+			     COUNTROWS(FactQA))
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: b3677977-dcd3-441b-b9e3-ab981265ff8a
+
+	measure 'QA Adutit Covarage' =
+			DIVIDE(
+			    COUNTROWS(FactQA) ,
+			    [Handeld Calls]
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2ee19002-3b59-4fa6-a7d5-45f3e9e4be66
+
+	measure 'Compliance Rate' = ```
+			
+			DIVIDE( SUM(FactQA[ComplianceFlag]),
+			COUNTROWS(FactQA)
+			)     //نسبه المشاكل
+			
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 438964a3-e469-42b1-ade8-41ded65a87c3
+
+	measure 'CSAT %' =
+			DIVIDE(
+			    SUM(FactCustomerSurvey[CSAT_SatisfiedFlag]) ,
+			    COUNTROWS(FactCustomerSurvey)
+			    )
+		lineageTag: 0abc1347-17f1-42bf-81b9-714d4237e984
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure NPS = ```
+			
+			VAR n =COUNTROWS(FactCustomerSurvey)
+			RETURN
+			       DIVIDE( (
+			    CALCULATE(
+			        COUNTROWS(FactCustomerSurvey),
+			        FactCustomerSurvey[NPS_Category] = "Promoter"
+			    ) -
+			
+			
+			    CALCULATE(
+			        COUNTROWS(FactCustomerSurvey),
+			        FactCustomerSurvey[NPS_Category] = "Detractor"
+			    )
+			     )
+			    ,n 
+			    )*100
+			
+			
+			```
+		formatString: 0.00
+		lineageTag: 22269f0c-0ab2-4cc3-a813-0d739362c252
+
+	column Column
+		isHidden
+		formatString: 0
+		lineageTag: 682f8c37-eeb9-43a8-bf0d-23aca9b35aad
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Measure List' = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 9423ab6d9dea435aabefba919750f7ce
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

@@ -1,0 +1,85 @@
+table DimActivity
+	lineageTag: 0d3c8622-bb99-447c-9e28-629463c50e78
+
+	column ActivityCode
+		dataType: string
+		lineageTag: 2e2f0d15-46e7-48f5-ad36-869c5dce8b3f
+		summarizeBy: none
+		sourceColumn: ActivityCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActivityName
+		dataType: string
+		lineageTag: f2689fc9-d356-4c4d-aa23-335176c1cb6b
+		summarizeBy: none
+		sourceColumn: ActivityName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActivityCategory
+		dataType: string
+		lineageTag: 62dc391a-0d81-4656-82fe-592d55d4ace3
+		summarizeBy: none
+		sourceColumn: ActivityCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPaid
+		dataType: int64
+		formatString: 0
+		lineageTag: 7776173f-a59c-4ed0-bb7b-8f4c0cff48d9
+		summarizeBy: none
+		sourceColumn: IsPaid
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsProductive
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f05e737-ffc0-4f92-b71f-9cbc06b02387
+		summarizeBy: none
+		sourceColumn: IsProductive
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsOnQueue
+		dataType: int64
+		formatString: 0
+		lineageTag: 46d839c1-f5d7-45ff-a3e8-f263af64a1df
+		summarizeBy: none
+		sourceColumn: IsOnQueue
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPlannedShrinkage
+		dataType: int64
+		formatString: 0
+		lineageTag: 5245c722-33b7-46eb-b323-7ea6b62acc39
+		summarizeBy: none
+		sourceColumn: IsPlannedShrinkage
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsUnplannedShrinkage
+		dataType: int64
+		formatString: 0
+		lineageTag: 3bf7bf68-74d0-4a30-8960-b741e37034c6
+		summarizeBy: none
+		sourceColumn: IsUnplannedShrinkage
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimActivity = m
+		mode: import
+		queryGroup: Dim_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Dimensions\DimActivity.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"ActivityCode", type text}, {"ActivityName", type text}, {"ActivityCategory", type text}, {"IsPaid", Int64.Type}, {"IsProductive", Int64.Type}, {"IsOnQueue", Int64.Type}, {"IsPlannedShrinkage", Int64.Type}, {"IsUnplannedShrinkage", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

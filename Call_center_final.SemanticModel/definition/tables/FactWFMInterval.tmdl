@@ -1,0 +1,315 @@
+table FactWFMInterval
+	lineageTag: 5319e362-034e-4fff-9951-6448ca43ee4d
+
+	column WFMRecordID
+		dataType: string
+		lineageTag: 160995db-30a5-46ca-a01c-90b5b4e513d0
+		summarizeBy: none
+		sourceColumn: WFMRecordID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: string
+		isHidden
+		lineageTag: 8af1e849-aff1-4368-a0e6-826ce3f3ceba
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fb1b7883-4a5c-4595-84d4-953680469133
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IntervalKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c4f4cef5-cc99-4f8b-9a22-2c32c83a07c9
+		summarizeBy: none
+		sourceColumn: IntervalKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignID
+		dataType: string
+		isHidden
+		lineageTag: 4044a79b-a448-4b30-a90f-b36a934e6687
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteID
+		dataType: string
+		isHidden
+		lineageTag: d4761ee5-5764-4ebc-9252-473998a82897
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledActivity
+		dataType: string
+		lineageTag: ebed0664-8d71-43ac-a817-5b700377733e
+		summarizeBy: none
+		sourceColumn: ScheduledActivity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualActivity
+		dataType: string
+		lineageTag: 51d842de-e126-46ba-97f0-01a5ecd6a978
+		summarizeBy: none
+		sourceColumn: ActualActivity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledPaidSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 547dc896-e567-4608-b215-a7ed6ca60a6f
+		summarizeBy: sum
+		sourceColumn: ScheduledPaidSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledOnQueueSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c641808-54a3-4f08-a9bd-b59f6ce5ee01
+		summarizeBy: sum
+		sourceColumn: ScheduledOnQueueSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualOnQueueSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 21f58685-f0bd-42e5-ab3a-51de5a433cd2
+		summarizeBy: sum
+		sourceColumn: ActualOnQueueSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column TalkSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 78ba8af6-33c7-41de-b224-7929c0c73775
+		summarizeBy: sum
+		sourceColumn: TalkSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column HoldSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e6993d4-4a66-4c0e-b6aa-6880cd882365
+		summarizeBy: sum
+		sourceColumn: HoldSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACWSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: a53706f8-0448-4144-a09e-8a5941e48a25
+		summarizeBy: sum
+		sourceColumn: ACWSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column AvailableSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 97785d20-769f-4d4c-8a09-dd73a993d1d3
+		summarizeBy: sum
+		sourceColumn: AvailableSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column BreakSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: d6681932-df3b-472b-87b8-9fba346a6b64
+		summarizeBy: sum
+		sourceColumn: BreakSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column MeetingSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: cda60b71-ccd2-4301-aef3-a685aad408ef
+		summarizeBy: sum
+		sourceColumn: MeetingSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column TrainingSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 927dbb94-411f-447c-a37a-6662c2ef02a3
+		summarizeBy: sum
+		sourceColumn: TrainingSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column CoachingSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c20944d-36a4-476b-9ec1-9a1d48fab9fb
+		summarizeBy: sum
+		sourceColumn: CoachingSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column SystemDowntimeSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 962889f6-2813-44df-b00b-6e5ad49d3f7b
+		summarizeBy: sum
+		sourceColumn: SystemDowntimeSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column AbsentSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 722e6da9-87cc-480d-bca1-71bf9cff28fb
+		summarizeBy: sum
+		sourceColumn: AbsentSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column AdherentSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: bf8dddc8-4f70-4d38-be3e-df98d3bcf46c
+		summarizeBy: sum
+		sourceColumn: AdherentSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductiveSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 05d97a8f-a276-4436-88aa-0facd020ed9c
+		summarizeBy: sum
+		sourceColumn: ProductiveSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column OvertimeSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f00f1cf-d527-4601-b5f3-90e062a27bfb
+		summarizeBy: sum
+		sourceColumn: OvertimeSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlannedAvailableAgents
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fca8be9-30d3-42b5-94a7-58eaf01d9672
+		summarizeBy: sum
+		sourceColumn: PlannedAvailableAgents
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActualAvailableAgents
+		dataType: double
+		lineageTag: 904cee61-4016-4419-a676-2d1cd1aa0d00
+		summarizeBy: sum
+		sourceColumn: ActualAvailableAgents
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LunchSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: fa274b90-bab1-45b5-b62e-43515a3bc6b2
+		summarizeBy: sum
+		sourceColumn: LunchSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column LoggedOffSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 62abcbc1-7129-436b-9b60-b7641d46367c
+		summarizeBy: sum
+		sourceColumn: LoggedOffSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduleID
+		dataType: string
+		lineageTag: 23b82c73-b610-4194-ac36-f97222c301f3
+		summarizeBy: none
+		sourceColumn: ScheduleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column NestingFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 47da4f57-cfb8-4804-8f38-227ee3aab0c4
+		summarizeBy: sum
+		sourceColumn: NestingFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column SampleWeight
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ce5c6f0-439d-417f-8463-c8a8ae7fb604
+		summarizeBy: sum
+		sourceColumn: SampleWeight
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactWFMInterval = m
+		mode: import
+		queryGroup: Fact_WFM
+		source =
+				let
+				  Source = Folder.Files("F:\data anylsis\Boot_camp\Lec2\Data\Data\Facts\FactWFMInterval"),
+				  #"Filtered hidden files" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				  #"Added custom" = let
+				    rootPath = Text.TrimEnd(Value.Metadata(Value.Type(#"Filtered hidden files"))[FileSystemTable.RootPath]?, "\"),
+				    combinePaths = (path1, path2) => Text.Combine({Text.TrimEnd(path1, "\"), path2}, "\"),
+				    getRelativePath = (path, relativeTo) => Text.Middle(path, Text.Length(relativeTo) + 1)
+				in
+				    Table.AddColumn(#"Filtered hidden files", "Relative Path", each getRelativePath(combinePaths([Folder Path], [Name]), rootPath), type text),
+				  #"Invoke custom function" = Table.AddColumn(#"Added custom", "Transform file", each #"Transform file"([Content])),
+				  #"Renamed columns" = Table.RenameColumns(#"Invoke custom function", {{"Relative Path", "Source.Name"}}),
+				  #"Removed other columns" = Table.SelectColumns(#"Renamed columns", {"Source.Name", "Transform file"}),
+				  #"Expanded table column" = Table.ExpandTableColumn(#"Removed other columns", "Transform file", Table.ColumnNames(#"Transform file"(#"Sample file"))),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded table column", {{"WFMRecordID", type text}, {"EmployeeID", type text}, {"DateKey", Int64.Type}, {"IntervalKey", Int64.Type}, {"CampaignID", type text}, {"SiteID", type text}, {"ScheduledActivity", type text}, {"ActualActivity", type text}, {"ScheduledPaidSeconds", Int64.Type}, {"ScheduledOnQueueSeconds", Int64.Type}, {"ActualOnQueueSeconds", Int64.Type}, {"TalkSeconds", Int64.Type}, {"HoldSeconds", Int64.Type}, {"ACWSeconds", Int64.Type}, {"AvailableSeconds", Int64.Type}, {"BreakSeconds", Int64.Type}, {"MeetingSeconds", Int64.Type}, {"TrainingSeconds", Int64.Type}, {"CoachingSeconds", Int64.Type}, {"SystemDowntimeSeconds", Int64.Type}, {"AbsentSeconds", Int64.Type}, {"AdherentSeconds", Int64.Type}, {"ProductiveSeconds", Int64.Type}, {"OvertimeSeconds", Int64.Type}, {"PlannedAvailableAgents", Int64.Type}, {"ActualAvailableAgents", type number}, {"LunchSeconds", Int64.Type}, {"LoggedOffSeconds", Int64.Type}, {"ScheduleID", type text}, {"NestingFlag", Int64.Type}, {"SampleWeight", Int64.Type}}),
+				  #"Removed columns" = Table.RemoveColumns(#"Changed column type", {"Source.Name"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,385 @@
+table FactInteractions
+	lineageTag: 41229cb0-4832-49f1-baec-4a98b79a1efc
+
+	column InteractionID
+		dataType: string
+		lineageTag: 22fe7125-7aa1-4392-9ff3-a7da493b4b36
+		summarizeBy: none
+		sourceColumn: InteractionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InteractionTimestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f506d895-e2bc-4cd6-957f-0d9bf9d44e0d
+		summarizeBy: none
+		sourceColumn: InteractionTimestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column InteractionDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f1d446ef-1917-4631-b9d9-4884c2d4147b
+		summarizeBy: none
+		sourceColumn: InteractionDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3fd682eb-84f9-41f7-bec1-e20f0da5736a
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column IntervalKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 483e6de2-a6f2-41f0-822e-239a2c395ab6
+		summarizeBy: none
+		sourceColumn: IntervalKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: string
+		isHidden
+		lineageTag: f9f6e874-fdd2-4508-a0a6-b97b52a29ed4
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClientID
+		dataType: string
+		isHidden
+		lineageTag: d1df43f2-9019-4fc5-af41-32c4825732d8
+		summarizeBy: none
+		sourceColumn: ClientID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignID
+		dataType: string
+		isHidden
+		lineageTag: 33fb234f-4b7e-4813-8a5b-553f01f19d3d
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteID
+		dataType: string
+		isHidden
+		lineageTag: 4913e3d3-85b1-4b5c-a293-ad013c8f27e5
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		isHidden
+		lineageTag: 15bb4c66-c01d-4800-83bc-5c3e3e1655b1
+		summarizeBy: none
+		sourceColumn: Channel
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Direction
+		dataType: string
+		lineageTag: da883124-7f21-4492-9013-6321d116e162
+		summarizeBy: none
+		sourceColumn: Direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerID
+		dataType: string
+		lineageTag: da116bec-b9d7-4510-a715-8eae582a02a2
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column InteractionType
+		dataType: string
+		lineageTag: b5da28aa-f43f-4231-8dbf-e3e2b634227d
+		summarizeBy: none
+		sourceColumn: InteractionType
+
+		annotation SummarizationSetBy = Automatic
+
+	column QueueEntryTimestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e0c90348-e44f-4251-be87-a7fe0a7b83a5
+		summarizeBy: none
+		sourceColumn: QueueEntryTimestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnswerTimestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 253fa9eb-7d4a-49f8-bcdb-27a7f481f31b
+		summarizeBy: none
+		sourceColumn: AnswerTimestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column EndTimestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c2239433-3c17-46a1-9912-05bde60af386
+		summarizeBy: none
+		sourceColumn: EndTimestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column Outcome
+		dataType: string
+		isHidden
+		lineageTag: 823a8d5e-9714-46ec-95c0-f5c10f72354f
+		summarizeBy: none
+		sourceColumn: Outcome
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column OfferedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 84c96abf-8f2f-4cd6-ad16-1e5ea025dbf3
+		summarizeBy: sum
+		sourceColumn: OfferedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnsweredFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: dc5f9c6b-62b4-4109-9d84-be1b416514d6
+		summarizeBy: sum
+		sourceColumn: AnsweredFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column HandledFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 293f896f-94ad-416f-9d8d-24a43f21ba62
+		summarizeBy: sum
+		sourceColumn: HandledFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column AbandonedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 3318d17e-40e1-4f71-8613-2bd63af02260
+		summarizeBy: sum
+		sourceColumn: AbandonedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShortAbandonedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c699628-8e28-44f5-bca9-2251416f54b2
+		summarizeBy: sum
+		sourceColumn: ShortAbandonedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column TransferredFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: ac6026d3-8c57-467a-8485-d0111ec9e78c
+		summarizeBy: sum
+		sourceColumn: TransferredFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ResolvedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 949d7511-270f-4903-b0b2-8a8e155a96fc
+		summarizeBy: sum
+		sourceColumn: ResolvedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column FirstContactResolutionFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: b680b271-b072-4d42-86b2-56b34c17b260
+		summarizeBy: sum
+		sourceColumn: FirstContactResolutionFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column QueueWaitSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 89d28f98-7b8a-42bf-804e-8daa7f4d9c8f
+		summarizeBy: sum
+		sourceColumn: QueueWaitSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column TalkSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 590489b2-f732-472d-9f11-cfdefdd3be42
+		summarizeBy: sum
+		sourceColumn: TalkSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column HoldSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 88e24c31-9943-4823-be60-f553e87316f0
+		summarizeBy: sum
+		sourceColumn: HoldSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column ACWSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 7dfefe72-eee5-42f1-9de6-2707bc4250aa
+		summarizeBy: sum
+		sourceColumn: ACWSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column HandleSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: 52ddb58f-e42d-4ff6-8ebb-6da412122280
+		summarizeBy: sum
+		sourceColumn: HandleSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column SLATargetSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: da369136-74f8-43cf-8d17-a32fcfe25ffc
+		summarizeBy: sum
+		sourceColumn: SLATargetSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column WaitWithinSLFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 949223e2-aed3-4753-b2ae-522ee3ff6d81
+		summarizeBy: sum
+		sourceColumn: WaitWithinSLFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column RepeatContactWithin7DaysFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 3a90b69b-0dca-403f-b995-4c2486705cc6
+		summarizeBy: sum
+		sourceColumn: RepeatContactWithin7DaysFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column EscalatedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 962acf4f-c97a-4ce4-9d30-9f5c8a59ea0c
+		summarizeBy: sum
+		sourceColumn: EscalatedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ComplaintFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 5b4488a2-2ff9-4d9c-a867-5729edbe59b5
+		summarizeBy: sum
+		sourceColumn: ComplaintFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillableFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: ff7b7c22-4971-4dc6-8f56-53ae1a23347d
+		summarizeBy: sum
+		sourceColumn: BillableFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column SampleWeight
+		dataType: int64
+		formatString: 0
+		lineageTag: c1dba584-6195-4df9-9820-1f3a1982d5f9
+		summarizeBy: sum
+		sourceColumn: SampleWeight
+
+		annotation SummarizationSetBy = Automatic
+
+	column WFMSampleFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: c07ee16f-4b55-4aa7-849d-6a8c4353dc9e
+		summarizeBy: sum
+		sourceColumn: WFMSampleFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactInteractions = m
+		mode: import
+		queryGroup: Fact_interaction
+		source =
+				let
+				  Source = Folder.Files("F:\data anylsis\Boot_camp\Lec2\Data\Data\Facts\FactInteractions"),
+				  #"Filtered hidden files" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+				  #"Added custom" = let
+				    rootPath = Text.TrimEnd(Value.Metadata(Value.Type(#"Filtered hidden files"))[FileSystemTable.RootPath]?, "\"),
+				    combinePaths = (path1, path2) => Text.Combine({Text.TrimEnd(path1, "\"), path2}, "\"),
+				    getRelativePath = (path, relativeTo) => Text.Middle(path, Text.Length(relativeTo) + 1)
+				in
+				    Table.AddColumn(#"Filtered hidden files", "Relative Path", each getRelativePath(combinePaths([Folder Path], [Name]), rootPath), type text),
+				  #"Invoke custom function" = Table.AddColumn(#"Added custom", "Transform file (2)", each #"Transform file (2)"([Content])),
+				  #"Renamed columns" = Table.RenameColumns(#"Invoke custom function", {{"Relative Path", "Source.Name"}}),
+				  #"Removed other columns" = Table.SelectColumns(#"Renamed columns", {"Source.Name", "Transform file (2)"}),
+				  #"Expanded table column" = Table.ExpandTableColumn(#"Removed other columns", "Transform file (2)", Table.ColumnNames(#"Transform file (2)"(#"Sample file (2)"))),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Expanded table column", {{"InteractionID", type text}, {"InteractionTimestamp", type datetime}, {"InteractionDate", type date}, {"DateKey", Int64.Type}, {"IntervalKey", Int64.Type}, {"EmployeeID", type text}, {"ClientID", type text}, {"CampaignID", type text}, {"SiteID", type text}, {"Channel", type text}, {"Direction", type text}, {"CustomerID", type text}, {"InteractionType", type text}, {"QueueEntryTimestamp", type datetime}, {"AnswerTimestamp", type datetime}, {"EndTimestamp", type datetime}, {"Outcome", type text}, {"OfferedFlag", Int64.Type}, {"AnsweredFlag", Int64.Type}, {"HandledFlag", Int64.Type}, {"AbandonedFlag", Int64.Type}, {"ShortAbandonedFlag", Int64.Type}, {"TransferredFlag", Int64.Type}, {"ResolvedFlag", Int64.Type}, {"FirstContactResolutionFlag", Int64.Type}, {"QueueWaitSeconds", Int64.Type}, {"TalkSeconds", Int64.Type}, {"HoldSeconds", Int64.Type}, {"ACWSeconds", Int64.Type}, {"HandleSeconds", Int64.Type}, {"SLATargetSeconds", Int64.Type}, {"WaitWithinSLFlag", Int64.Type}, {"RepeatContactWithin7DaysFlag", Int64.Type}, {"EscalatedFlag", Int64.Type}, {"ComplaintFlag", Int64.Type}, {"BillableFlag", Int64.Type}, {"SampleWeight", Int64.Type}, {"WFMSampleFlag", Int64.Type}}),
+				  #"Removed columns" = Table.RemoveColumns(#"Changed column type", {"Source.Name"})
+				in
+				  #"Removed columns"
+
+	annotation PBI_ResultType = Table
+

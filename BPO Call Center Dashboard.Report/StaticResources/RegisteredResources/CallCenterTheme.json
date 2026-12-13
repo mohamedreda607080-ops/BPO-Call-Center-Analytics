@@ -1,0 +1,15 @@
+{
+  "name": "BPO Call Center Corporate",
+  "dataColors": ["#3478C7", "#20A89A", "#142B45", "#F0A43A", "#D85B5B", "#7C8FA6", "#78B8E8", "#69C9B8"],
+  "background": "#F4F6F9",
+  "foreground": "#142B45",
+  "tableAccent": "#3478C7",
+  "outspaceColor": "#E8EDF3",
+  "borderColor": "#DCE3EB",
+  "textClasses": {
+    "title": {"fontFace": "Aptos Display", "fontSize": 16, "color": "#142B45"},
+    "header": {"fontFace": "Aptos", "fontSize": 12, "color": "#142B45"},
+    "label": {"fontFace": "Aptos", "fontSize": 10, "color": "#52657A"},
+    "callout": {"fontFace": "Aptos Display", "fontSize": 28, "color": "#142B45"}
+  }
+}

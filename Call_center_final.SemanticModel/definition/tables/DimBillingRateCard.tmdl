@@ -1,0 +1,104 @@
+table DimBillingRateCard
+	lineageTag: 213189a7-03e7-41ab-ba1a-cc1719fd5845
+
+	column RateCardID
+		dataType: string
+		lineageTag: 7a9bab59-410d-498c-b000-e86f764d5a42
+		summarizeBy: none
+		sourceColumn: RateCardID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignID
+		dataType: string
+		lineageTag: 2034b68d-7bba-4931-a304-6a89c42175e5
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClientID
+		dataType: string
+		lineageTag: 342529dd-3ada-4149-9aaf-fe88589bb82d
+		summarizeBy: none
+		sourceColumn: ClientID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillingModel
+		dataType: string
+		lineageTag: 9d8683c4-7636-490a-9052-cc92106cc17c
+		summarizeBy: none
+		sourceColumn: BillingModel
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillingCurrency
+		dataType: string
+		lineageTag: efc1a150-68aa-418a-beb8-99d5830e7ecf
+		summarizeBy: none
+		sourceColumn: BillingCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+	column EffectiveFrom
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f1f430d0-6644-4b11-9f5e-67c113ddf307
+		summarizeBy: none
+		sourceColumn: EffectiveFrom
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EffectiveTo
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b0fed6ef-b340-4abc-a2ad-ebd5dcb4b2d9
+		summarizeBy: none
+		sourceColumn: EffectiveTo
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ContractRate
+		dataType: double
+		lineageTag: a20fa12c-bfb3-4fdd-8aca-a2ed8cd2e78b
+		summarizeBy: sum
+		sourceColumn: ContractRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RateUnit
+		dataType: string
+		lineageTag: 078911df-cc56-4a0b-91ab-fca014db37a1
+		summarizeBy: none
+		sourceColumn: RateUnit
+
+		annotation SummarizationSetBy = Automatic
+
+	column Note
+		dataType: string
+		lineageTag: d9dd1f8e-48ce-4d52-a64d-d7ce4c8ad09c
+		summarizeBy: none
+		sourceColumn: Note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimBillingRateCard = m
+		mode: import
+		queryGroup: Dim_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Dimensions\DimBillingRateCard.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"RateCardID", type text}, {"CampaignID", type text}, {"ClientID", type text}, {"BillingModel", type text}, {"BillingCurrency", type text}, {"EffectiveFrom", type date}, {"EffectiveTo", type date}, {"ContractRate", type number}, {"RateUnit", type text}, {"Note", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

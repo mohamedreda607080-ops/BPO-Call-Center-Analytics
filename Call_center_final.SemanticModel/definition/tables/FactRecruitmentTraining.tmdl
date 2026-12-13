@@ -1,0 +1,316 @@
+table FactRecruitmentTraining
+	lineageTag: 5305c6d3-d76e-4028-9190-33a2e9b914ae
+
+	column RecruitmentRecordID
+		dataType: string
+		lineageTag: fcfcf73e-1222-41f7-85af-b959216cf5f7
+		summarizeBy: none
+		sourceColumn: RecruitmentRecordID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CandidateID
+		dataType: string
+		lineageTag: 2a8d56cf-02a2-47fc-bc5d-7ccf4dddfbdc
+		summarizeBy: none
+		sourceColumn: CandidateID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: string
+		isHidden
+		lineageTag: 123da782-d0d6-42ea-99ff-6cbb1a5a3f64
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column RequisitionID
+		dataType: string
+		lineageTag: ce103da6-6628-44ef-92bc-4cf61c8c0595
+		summarizeBy: none
+		sourceColumn: RequisitionID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RequisitionOpenDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 76418151-ece0-48a2-be37-4bbf63aad0d1
+		summarizeBy: none
+		sourceColumn: RequisitionOpenDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RequisitionReason
+		dataType: string
+		lineageTag: b433258c-f772-4265-ab29-760221374895
+		summarizeBy: none
+		sourceColumn: RequisitionReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignID
+		dataType: string
+		isHidden
+		lineageTag: 2ae9ef6b-0ced-4382-beb5-e4268cd72595
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteID
+		dataType: string
+		isHidden
+		lineageTag: e58277ac-7c8d-4690-a937-7cf00602f770
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Language
+		dataType: string
+		lineageTag: 3a10b802-45df-4d6d-898d-81dc50523a2f
+		summarizeBy: none
+		sourceColumn: Language
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobTitle
+		dataType: string
+		lineageTag: 2512d705-4e9a-4d9b-a8cc-7f45041c743e
+		summarizeBy: none
+		sourceColumn: JobTitle
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: 0b4ecdfc-30a3-491e-9d27-5a7ec93a7686
+		summarizeBy: none
+		sourceColumn: Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column CandidateStatus
+		dataType: string
+		lineageTag: ceff6b1c-d255-49f3-b36f-8f2050d8ff50
+		summarizeBy: none
+		sourceColumn: CandidateStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column ApplicationDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 925ada9a-5ce0-4e28-90a4-2e6f9c389f37
+		summarizeBy: none
+		sourceColumn: ApplicationDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ScreeningDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b081bc2e-871b-44bb-ae3d-de722316f4ce
+		summarizeBy: none
+		sourceColumn: ScreeningDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column InterviewDate
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: d3142d09-959b-4808-8dd2-e71b5e873a73
+		summarizeBy: none
+		sourceColumn: InterviewDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column OfferDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f6efbe41-2200-4e46-a51a-218f76e96f7b
+		summarizeBy: none
+		sourceColumn: OfferDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column OfferAcceptedDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 25ee6334-3388-4eb2-a193-84f3f65c7ac2
+		summarizeBy: none
+		sourceColumn: OfferAcceptedDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column HireDate
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 9648a145-7e9e-4bd2-9ca7-3af9f1e1f912
+		summarizeBy: none
+		sourceColumn: HireDate
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TrainingStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 78b8d374-c7e4-4ee6-b44e-9db85532e811
+		summarizeBy: none
+		sourceColumn: TrainingStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TrainingEndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 3b5be3c4-8a39-4dbb-beb4-1cbc03d52b1e
+		summarizeBy: none
+		sourceColumn: TrainingEndDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TrainingStatus
+		dataType: string
+		lineageTag: dac38d56-e5ff-4914-89f5-768ab449080d
+		summarizeBy: none
+		sourceColumn: TrainingStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssessmentScore
+		dataType: double
+		lineageTag: 97183f02-f09d-4557-b35a-074f40ae942c
+		summarizeBy: sum
+		sourceColumn: AssessmentScore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AssessmentPassFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 008a88c6-19dd-4322-80fa-6094d8ff6dbd
+		summarizeBy: sum
+		sourceColumn: AssessmentPassFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column NestingStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e9daa928-dfce-4f0f-a5b0-3dce4e51e689
+		summarizeBy: none
+		sourceColumn: NestingStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column NestingEndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aa58e728-9a1c-4f31-a8da-aad6e0a0c19c
+		summarizeBy: none
+		sourceColumn: NestingEndDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProductionStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 78eed216-2363-4d3a-a03e-d34ff5d9a463
+		summarizeBy: none
+		sourceColumn: ProductionStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column TrainingCostEGP
+		dataType: double
+		lineageTag: 1dce2f47-889f-480b-8351-21af77cf0dd3
+		summarizeBy: sum
+		sourceColumn: TrainingCostEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RecruitmentCostEGP
+		dataType: double
+		lineageTag: 5288d316-539a-4b87-8f3d-a2e61b815d75
+		summarizeBy: sum
+		sourceColumn: RecruitmentCostEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ExitDuringTrainingFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c9a0b77-f16e-48d7-9e95-d54a2ad3925c
+		summarizeBy: sum
+		sourceColumn: ExitDuringTrainingFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExitDuringNestingFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 72b15a45-696b-4aa5-8560-769e7fa0c0f5
+		summarizeBy: sum
+		sourceColumn: ExitDuringNestingFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactRecruitmentTraining = m
+		mode: import
+		queryGroup: Fact_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Facts\FactRecruitmentTraining.csv"), [Delimiter = ",", Columns = 30, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"RecruitmentRecordID", type text}, {"CandidateID", type text}, {"EmployeeID", type text}, {"RequisitionID", type text}, {"RequisitionOpenDate", type date}, {"RequisitionReason", type text}, {"CampaignID", type text}, {"SiteID", type text}, {"Language", type text}, {"JobTitle", type text}, {"Source", type text}, {"CandidateStatus", type text}, {"ApplicationDate", type date}, {"ScreeningDate", type date}, {"InterviewDate", type date}, {"OfferDate", type date}, {"OfferAcceptedDate", type date}, {"HireDate", type date}, {"TrainingStartDate", type date}, {"TrainingEndDate", type date}, {"TrainingStatus", type text}, {"AssessmentScore", type number}, {"AssessmentPassFlag", Int64.Type}, {"NestingStartDate", type date}, {"NestingEndDate", type date}, {"ProductionStartDate", type date}, {"TrainingCostEGP", type number}, {"RecruitmentCostEGP", type number}, {"ExitDuringTrainingFlag", Int64.Type}, {"ExitDuringNestingFlag", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

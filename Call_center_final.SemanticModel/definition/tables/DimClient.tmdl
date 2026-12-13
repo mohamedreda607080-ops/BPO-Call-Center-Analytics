@@ -1,0 +1,171 @@
+table DimClient
+	lineageTag: 10a97086-8fd3-46b7-adae-b8a8e19b0dff
+
+	column ClientID
+		dataType: string
+		lineageTag: 8bd68f21-e3e0-48d3-bf6f-78fa34956e64
+		summarizeBy: none
+		sourceColumn: ClientID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClientName
+		dataType: string
+		lineageTag: 5808021c-baf9-4c45-aae7-bc35f4b4e673
+		summarizeBy: none
+		sourceColumn: ClientName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Industry
+		dataType: string
+		lineageTag: 7d0e8882-b340-41b0-84af-24af24f58261
+		summarizeBy: none
+		sourceColumn: Industry
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 05dabac9-20ec-4935-92b6-dc970d9b7c45
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContractStartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 10116012-8808-4758-8e06-8d0021a36808
+		summarizeBy: none
+		sourceColumn: ContractStartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ContractEndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c333b892-3ada-4601-85aa-7e00be4287b9
+		summarizeBy: none
+		sourceColumn: ContractEndDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ContractType
+		dataType: string
+		lineageTag: a813799a-5fe4-47b2-ab85-daa0b427ba10
+		summarizeBy: none
+		sourceColumn: ContractType
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillingCurrency
+		dataType: string
+		lineageTag: 5b3b9c70-4135-4d58-b9a5-d1b916e5242b
+		summarizeBy: none
+		sourceColumn: BillingCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+	column SLA_Target
+		dataType: double
+		lineageTag: 348b2d5a-d5bd-4e35-8f8b-cd195a29c3e6
+		summarizeBy: sum
+		sourceColumn: SLA_Target
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SLA_ThresholdSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: adc9af05-e214-4e8b-9cf3-a5b4eec71cc1
+		summarizeBy: sum
+		sourceColumn: SLA_ThresholdSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column AHT_TargetSeconds
+		dataType: int64
+		formatString: 0
+		lineageTag: fa742fe4-8e3c-43e6-a407-f45c31b98391
+		summarizeBy: sum
+		sourceColumn: AHT_TargetSeconds
+
+		annotation SummarizationSetBy = Automatic
+
+	column QA_Target
+		dataType: int64
+		formatString: 0
+		lineageTag: be85a87b-d25a-4967-8ac7-76ae937e29d2
+		summarizeBy: sum
+		sourceColumn: QA_Target
+
+		annotation SummarizationSetBy = Automatic
+
+	column CSAT_Target
+		dataType: double
+		lineageTag: d38786f6-35e9-4c34-851a-ddcfee74374b
+		summarizeBy: sum
+		sourceColumn: CSAT_Target
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ContractPenaltyRule
+		dataType: string
+		lineageTag: 78aea934-8032-40c2-bd90-84d09560cb6e
+		summarizeBy: none
+		sourceColumn: ContractPenaltyRule
+
+		annotation SummarizationSetBy = Automatic
+
+	column PenaltyRatePerSLPoint
+		dataType: double
+		lineageTag: dccb3ae9-e808-42e9-9bfb-d90eb41532a8
+		summarizeBy: sum
+		sourceColumn: PenaltyRatePerSLPoint
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PenaltyCap
+		dataType: double
+		lineageTag: ce3092db-d377-4b57-bc62-7c366f255c60
+		summarizeBy: sum
+		sourceColumn: PenaltyCap
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TargetGrossMargin
+		dataType: double
+		lineageTag: abbc30e2-dc6f-48d3-820c-c80cd2beb44c
+		summarizeBy: sum
+		sourceColumn: TargetGrossMargin
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimClient = m
+		mode: import
+		queryGroup: Dim_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Dimensions\DimClient.csv"), [Delimiter = ",", Columns = 17, Encoding = 65001]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"ClientID", type text}, {"ClientName", type text}, {"Industry", type text}, {"Country", type text}, {"ContractStartDate", type date}, {"ContractEndDate", type date}, {"ContractType", type text}, {"BillingCurrency", type text}, {"SLA_Target", type number}, {"SLA_ThresholdSeconds", Int64.Type}, {"AHT_TargetSeconds", Int64.Type}, {"QA_Target", Int64.Type}, {"CSAT_Target", type number}, {"ContractPenaltyRule", type text}, {"PenaltyRatePerSLPoint", type number}, {"PenaltyCap", type number}, {"TargetGrossMargin", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

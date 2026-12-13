@@ -1,0 +1,228 @@
+relationship 65eb779b-8c9e-ed6b-889d-86113fee17ff
+	fromColumn: FactInteractions.CampaignID
+	toColumn: DimCampaign.CampaignID
+
+relationship 4f72436e-fe0b-4778-07f5-f662e7301778
+	fromColumn: FactInteractions.ClientID
+	toColumn: DimClient.ClientID
+
+relationship 999733dd-795a-4580-a1ad-56665c8bf660
+	fromColumn: FactInteractions.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 5c309fa4-a9ac-5d29-4871-11173d1f0a75
+	fromColumn: FactInteractions.EmployeeID
+	toColumn: DimAgent.EmployeeID
+
+relationship df6a3abd-5e5e-7e6f-7d34-40a955ad644d
+	fromColumn: FactInteractions.IntervalKey
+	toColumn: DimTimeInterval.IntervalKey
+
+relationship 26e10243-9626-6961-f091-b8d9cbbe6348
+	fromColumn: FactInteractions.Outcome
+	toColumn: DimOutcome.OutcomeCode
+
+relationship 9389047f-8352-a532-0c5b-d8f0c23b1afd
+	fromColumn: FactCustomerSurvey.CampaignID
+	toColumn: DimCampaign.CampaignID
+
+relationship ee92fee2-694f-d4ca-7d8d-fca8428658f1
+	fromColumn: FactCustomerSurvey.EmployeeID
+	toColumn: DimAgent.EmployeeID
+
+relationship 2e7a528d-9cbe-00da-843e-579b14fc96dd
+	fromColumn: FactCustomerSurvey.SurveyDateKey
+	toColumn: DimDate.DateKey
+
+relationship ba28e871-f64e-bd18-efc4-f80e44d2bd3e
+	fromColumn: FactQA.CampaignID
+	toColumn: DimCampaign.CampaignID
+
+relationship 417c7aca-376a-99a9-2d30-63ea38e79553
+	fromColumn: FactQA.EmployeeID
+	toColumn: DimAgent.EmployeeID
+
+relationship 4962ac12-2da8-b6bc-f814-889549fc27d8
+	fromColumn: FactQA.AuditDateKey
+	toColumn: DimDate.DateKey
+
+relationship 2e5a30c9-35e2-e1bd-3439-2d654ebeb2de
+	fromColumn: FactAttendance.DateKey
+	toColumn: DimDate.DateKey
+
+relationship fc2e0f70-10d4-072b-b63d-0193790452b1
+	fromColumn: FactWFMInterval.CampaignID
+	toColumn: DimCampaign.CampaignID
+
+relationship da6f39c8-21ef-ec30-404c-6ada56468131
+	fromColumn: FactWFMInterval.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 371061da-3864-b41e-5ee3-083a1267b32b
+	fromColumn: FactWFMInterval.EmployeeID
+	toColumn: DimAgent.EmployeeID
+
+relationship 9fd3aac1-6377-f993-8774-eb92fea728e1
+	fromColumn: FactWFMInterval.IntervalKey
+	toColumn: DimTimeInterval.IntervalKey
+
+relationship db59a790-2190-7d93-8ead-ac0225bd53dc
+	fromColumn: FactSchedule.CampaignID
+	toColumn: DimCampaign.CampaignID
+
+relationship 549d1941-6446-3e24-112b-623317729405
+	fromColumn: FactSchedule.ActivityCode
+	toColumn: DimActivity.ActivityCode
+
+relationship 0b9f9661-4936-63e3-d03b-3ebcb94bf3d1
+	fromColumn: FactSchedule.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 269274b8-7982-3699-59b6-278b2dc3e79b
+	fromColumn: FactSchedule.EmployeeID
+	toColumn: DimAgent.EmployeeID
+
+relationship 0d533afd-a86b-d9ad-21c0-71b1aa565b09
+	fromColumn: FactSchedule.ShiftID
+	toColumn: DimShift.ShiftID
+
+relationship d41ab2cf-d2b4-5dd0-44cc-27edf2c60e67
+	fromColumn: FactForecast.ClientID
+	toColumn: DimClient.ClientID
+
+relationship 217f4048-adba-e9da-a961-44a1a00364e3
+	fromColumn: FactForecast.CampaignID
+	toColumn: DimCampaign.CampaignID
+
+relationship 53aa92fa-2f6a-12dd-9fa5-3b0d8c57f69e
+	fromColumn: FactForecast.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 927ade83-fe0a-d3ef-e88d-0eb67b0031b3
+	fromColumn: FactForecast.IntervalKey
+	toColumn: DimTimeInterval.IntervalKey
+
+relationship 00278d16-84fc-6025-6440-df9d71ceede4
+	fromColumn: FactForecast.ForecastVersionID
+	toColumn: DimForecastVersion.ForecastVersionID
+
+relationship AutoDetected_40f49081-32e2-495c-b453-355e5bf18c68
+	isActive: false
+	fromColumn: FactInteractions.SiteID
+	toColumn: DimSite.SiteID
+
+relationship AutoDetected_ca1993bc-ee39-46ee-a15d-acf90d30e04d
+	fromColumn: DimCampaign.Channel
+	toColumn: DimChannel.Channel
+
+relationship AutoDetected_6091010a-45c3-482a-bf19-c8f9f20983ff
+	isActive: false
+	fromColumn: FactInteractions.Channel
+	toColumn: DimChannel.Channel
+
+relationship 5d3bf65a-6cd4-131e-74db-99922cecfc41
+	fromColumn: FactHRDaily.DateKey
+	toColumn: DimDate.DateKey
+
+relationship b46c0e9d-4f70-3c7c-a0b9-f6c4ff270a62
+	fromColumn: FactHRDaily.CampaignID
+	toColumn: DimCampaign.CampaignID
+
+relationship b3976e6f-e783-62fe-f41c-85e1c8a51d18
+	fromColumn: FactHRDaily.EmployeeID
+	toColumn: DimAgent.EmployeeID
+
+relationship e8678679-a25f-f6c1-4042-10e16adddeb3
+	fromColumn: DimCampaign.SiteID
+	toColumn: DimSite.SiteID
+
+relationship a785f799-7cc9-35df-a02f-bd9ff0714f00
+	fromColumn: FactRecruitmentTraining.CampaignID
+	toColumn: DimCampaign.CampaignID
+
+relationship 5f6633a0-dd5e-ca10-c6f9-6897f86945b6
+	fromColumn: FactRecruitmentTraining.EmployeeID
+	toColumn: DimAgent.EmployeeID
+
+relationship 79481e31-21c0-c276-e930-5af1dcddfdc4
+	fromColumn: FactRecruitmentTraining.ApplicationDate
+	toColumn: DimDate.Date
+
+relationship 910c2b76-c4f5-be21-6589-1516de9ca7e7
+	isActive: false
+	fromColumn: FactRecruitmentTraining.HireDate
+	toColumn: DimDate.Date
+
+relationship 6c440f21-7236-4fcd-47ab-9cf1263a3beb
+	isActive: false
+	fromColumn: FactRecruitmentTraining.InterviewDate
+	toColumn: DimDate.Date
+
+relationship 19ef97f1-03b1-78e6-2aa4-e1bf4f8f6587
+	isActive: false
+	fromColumn: FactRecruitmentTraining.OfferAcceptedDate
+	toColumn: DimDate.Date
+
+relationship c36bc60a-1241-db3a-6ff1-6daac6fe88fa
+	isActive: false
+	fromColumn: FactRecruitmentTraining.OfferDate
+	toColumn: DimDate.Date
+
+relationship 0c81107d-df8c-3867-baf0-dcff0b2eb631
+	isActive: false
+	fromColumn: FactRecruitmentTraining.RequisitionOpenDate
+	toColumn: DimDate.Date
+
+relationship 5177b8ff-f116-358d-562d-b1e69eecc05c
+	isActive: false
+	fromColumn: FactRecruitmentTraining.NestingStartDate
+	toColumn: DimDate.Date
+
+relationship 9ba23926-46da-b940-05f2-520032496c73
+	isActive: false
+	fromColumn: FactRecruitmentTraining.NestingEndDate
+	toColumn: DimDate.Date
+
+relationship dfc817bf-0e35-035e-b23f-563042538a98
+	isActive: false
+	fromColumn: FactRecruitmentTraining.TrainingStartDate
+	toColumn: DimDate.Date
+
+relationship 15eb47ee-ecf9-042d-d1eb-015af56e7672
+	isActive: false
+	fromColumn: FactRecruitmentTraining.TrainingEndDate
+	toColumn: DimDate.Date
+
+relationship c83aec14-ed46-9257-e8ce-332cc189c1a5
+	isActive: false
+	fromColumn: FactRecruitmentTraining.ProductionStartDate
+	toColumn: DimDate.Date
+
+relationship a8d55092-a6f2-d2e7-a81d-1fc20613ba15
+	fromColumn: FactFinancials.CampaignID
+	toColumn: DimCampaign.CampaignID
+
+relationship 1f158543-4718-4366-46a5-f35f2dab05e9
+	fromColumn: FactPayrollCosts.CampaignID
+	toColumn: DimCampaign.CampaignID
+
+relationship b502a1cb-b759-df66-8f2a-f8923bf2d1ad
+	fromColumn: FactPayrollCosts.EmployeeID
+	toColumn: DimAgent.EmployeeID
+
+relationship 1fc3744a-5346-f328-7c7d-95a4e7dce6c0
+	fromColumn: FactFinancials.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 5862fb91-38e6-e29d-f935-6658fbdff511
+	fromColumn: FactPayrollCosts.DateKey
+	toColumn: DimDate.DateKey
+
+relationship 27cc4dee-9543-78bf-e33d-65b2ebc83f01
+	fromColumn: FactFinancials.ClientID
+	toColumn: DimClient.ClientID
+
+relationship 821d04dd-b61a-8ba4-6573-db974d8da595
+	fromColumn: FactSystemIncidents.CampaignID
+	toColumn: DimCampaign.CampaignID
+

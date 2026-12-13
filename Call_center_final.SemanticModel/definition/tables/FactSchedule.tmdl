@@ -1,0 +1,150 @@
+table FactSchedule
+	lineageTag: 6aa8c4d6-fc3e-4b8e-96ef-a9134764dad2
+
+	column ScheduleID
+		dataType: string
+		lineageTag: cb1353fa-1308-4970-8eaf-66add7e9edcd
+		summarizeBy: none
+		sourceColumn: ScheduleID
+
+		annotation SummarizationSetBy = Automatic
+
+	column EmployeeID
+		dataType: string
+		isHidden
+		lineageTag: 41f15d85-e9bc-484a-8e23-9a1d4b03bb37
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8417af8f-06c5-4a54-bb14-ca2ee94238b9
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShiftID
+		dataType: string
+		isHidden
+		lineageTag: 357bb07b-d43c-4ecf-a1ac-f694078989e1
+		summarizeBy: none
+		sourceColumn: ShiftID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignID
+		dataType: string
+		isHidden
+		lineageTag: b4844b8c-ec45-42e9-82ae-6de7bb47a0aa
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledStart
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ae177ce9-92be-466c-9d68-f84513a32d79
+		summarizeBy: none
+		sourceColumn: ScheduledStart
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledEnd
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d98c5d70-9ea6-4670-8672-1882899cc0ed
+		summarizeBy: none
+		sourceColumn: ScheduledEnd
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledPaidMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 44c48fc4-cb24-42ec-a9b0-8ea3572212b3
+		summarizeBy: sum
+		sourceColumn: ScheduledPaidMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduledActivity
+		dataType: string
+		lineageTag: c1853ae4-6ffe-4210-ba74-d6949dc39065
+		summarizeBy: none
+		sourceColumn: ScheduledActivity
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActivityCode
+		dataType: string
+		isHidden
+		lineageTag: 2d1768ff-8c1c-4237-948e-d37d04db394c
+		summarizeBy: none
+		sourceColumn: ActivityCode
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlannedBreakMinutes
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a5ac295-17cf-4152-b366-9b40f9100cae
+		summarizeBy: sum
+		sourceColumn: PlannedBreakMinutes
+
+		annotation SummarizationSetBy = Automatic
+
+	column SchedulePublishedTimestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5be92181-bfc9-4fe2-b302-b91090d7254c
+		summarizeBy: none
+		sourceColumn: SchedulePublishedTimestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduleChangedFlag
+		dataType: int64
+		formatString: 0
+		lineageTag: 4392c673-cc27-4b42-a129-f73be315fde4
+		summarizeBy: sum
+		sourceColumn: ScheduleChangedFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column ScheduleChangeReason
+		dataType: string
+		lineageTag: a1fdff71-459f-42ed-9476-47ba3c91aabb
+		summarizeBy: none
+		sourceColumn: ScheduleChangeReason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactSchedule = m
+		mode: import
+		queryGroup: Fact_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Facts\FactSchedule.csv"), [Delimiter = ",", Columns = 14, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"ScheduleID", type text}, {"EmployeeID", type text}, {"DateKey", Int64.Type}, {"ShiftID", type text}, {"CampaignID", type text}, {"ScheduledStart", type datetime}, {"ScheduledEnd", type datetime}, {"ScheduledPaidMinutes", Int64.Type}, {"ScheduledActivity", type text}, {"ActivityCode", type text}, {"PlannedBreakMinutes", Int64.Type}, {"SchedulePublishedTimestamp", type datetime}, {"ScheduleChangedFlag", Int64.Type}, {"ScheduleChangeReason", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

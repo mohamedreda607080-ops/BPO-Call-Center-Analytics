@@ -1,0 +1,218 @@
+table FactFinancials
+	lineageTag: 775c1627-2d79-49b0-bf99-1e6e7565f856
+
+	column FinancialRecordID
+		dataType: string
+		lineageTag: 8c033519-485c-4cff-a230-b53ba9d26cdb
+		summarizeBy: none
+		sourceColumn: FinancialRecordID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DateKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cc578cac-bb9c-4e8b-ad8d-c7ef7189dd8f
+		summarizeBy: none
+		sourceColumn: DateKey
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column ClientID
+		dataType: string
+		isHidden
+		lineageTag: 67937191-d440-4561-b186-f5a536e8cdb8
+		summarizeBy: none
+		sourceColumn: ClientID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column CampaignID
+		dataType: string
+		isHidden
+		lineageTag: 939ea59e-51ff-47ba-83a0-ed584a0a58ce
+		summarizeBy: none
+		sourceColumn: CampaignID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column SiteID
+		dataType: string
+		lineageTag: a096c6d7-f4e4-4cb7-8e8e-6e06b69584f9
+		summarizeBy: none
+		sourceColumn: SiteID
+
+		annotation SummarizationSetBy = Automatic
+
+	column RevenueType
+		dataType: string
+		lineageTag: 5adfd4f2-b58d-404a-8d55-02f024d491f3
+		summarizeBy: none
+		sourceColumn: RevenueType
+
+		annotation SummarizationSetBy = Automatic
+
+	column ContractType
+		dataType: string
+		lineageTag: 5a302c67-3e2d-491a-a220-f84af758fc54
+		summarizeBy: none
+		sourceColumn: ContractType
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillingCurrency
+		dataType: string
+		lineageTag: 6e8eb344-356b-4854-a8ff-291ad1d2e766
+		summarizeBy: none
+		sourceColumn: BillingCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillingUnits
+		dataType: double
+		lineageTag: bc7d3011-506f-41a1-b5df-499a5739a8bc
+		summarizeBy: sum
+		sourceColumn: BillingUnits
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BillingRate
+		dataType: double
+		lineageTag: 49d6a0f9-e0ec-41a1-ab3c-52d5133af3e2
+		summarizeBy: sum
+		sourceColumn: BillingRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RevenueOriginalCurrency
+		dataType: double
+		lineageTag: f440a0b8-5e9a-41d1-924a-b59e31607f25
+		summarizeBy: sum
+		sourceColumn: RevenueOriginalCurrency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ExchangeRateToEGP
+		dataType: double
+		lineageTag: 04de712d-5dda-461f-bfe1-0f32ec715fa1
+		summarizeBy: sum
+		sourceColumn: ExchangeRateToEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RevenueEGP
+		dataType: double
+		lineageTag: b4646432-dd7e-4a67-ba17-570cea04cf1d
+		summarizeBy: sum
+		sourceColumn: RevenueEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DirectLaborCostEGP
+		dataType: double
+		lineageTag: 287d1209-cbc5-4294-b33a-cff36facb586
+		summarizeBy: sum
+		sourceColumn: DirectLaborCostEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OvertimeCostEGP
+		dataType: double
+		lineageTag: b0bf6392-53e6-4710-8c61-4ff1a2a7ed92
+		summarizeBy: sum
+		sourceColumn: OvertimeCostEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TechnologyCostEGP
+		dataType: double
+		lineageTag: ebca7eeb-c85c-4e62-8bf2-9c6ac91c12f7
+		summarizeBy: sum
+		sourceColumn: TechnologyCostEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RecruitmentAndTrainingCostEGP
+		dataType: double
+		lineageTag: 6139032b-799d-48dd-9ff5-6055b4111407
+		summarizeBy: sum
+		sourceColumn: RecruitmentAndTrainingCostEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OtherDirectCostEGP
+		dataType: int64
+		formatString: 0
+		lineageTag: f266ea41-c944-448a-8714-a0573daf7eec
+		summarizeBy: sum
+		sourceColumn: OtherDirectCostEGP
+
+		annotation SummarizationSetBy = Automatic
+
+	column SLA_PenaltyEGP
+		dataType: int64
+		formatString: 0
+		lineageTag: cb704829-fe0b-4589-b860-0e300a5a7932
+		summarizeBy: sum
+		sourceColumn: SLA_PenaltyEGP
+
+		annotation SummarizationSetBy = Automatic
+
+	column TotalDirectCostEGP
+		dataType: double
+		lineageTag: 7259bc73-9cbc-49df-83ba-e6164d88b162
+		summarizeBy: sum
+		sourceColumn: TotalDirectCostEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GrossProfitEGP
+		dataType: double
+		lineageTag: 7eca8756-0626-44af-b682-947476d32525
+		summarizeBy: sum
+		sourceColumn: GrossProfitEGP
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactFinancials = m
+		mode: import
+		queryGroup: Fact_table
+		source =
+				let
+				  Source = Csv.Document(File.Contents("F:\data anylsis\Boot_camp\Lec2\Data\Data\Facts\FactFinancials.csv"), [Delimiter = ",", Columns = 21, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"FinancialRecordID", type text}, {"DateKey", Int64.Type}, {"ClientID", type text}, {"CampaignID", type text}, {"SiteID", type text}, {"RevenueType", type text}, {"ContractType", type text}, {"BillingCurrency", type text}, {"BillingUnits", type number}, {"BillingRate", type number}, {"RevenueOriginalCurrency", type number}, {"ExchangeRateToEGP", type number}, {"RevenueEGP", type number}, {"DirectLaborCostEGP", type number}, {"OvertimeCostEGP", type number}, {"TechnologyCostEGP", type number}, {"RecruitmentAndTrainingCostEGP", type number}, {"OtherDirectCostEGP", Int64.Type}, {"SLA_PenaltyEGP", Int64.Type}, {"TotalDirectCostEGP", type number}, {"GrossProfitEGP", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

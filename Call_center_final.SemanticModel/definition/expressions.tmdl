@@ -1,0 +1,96 @@
+expression Parameter =
+		let
+		  Parameter = #"Sample file" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type binary, BinaryIdentifier = #"Sample file"]
+		in
+		  Parameter
+	lineageTag: c9aff354-b908-4a58-a5ed-88b8e76da888
+	queryGroup: Fact_WFM
+
+	annotation PBI_ResultType = Binary
+
+expression 'Parameter (2)' =
+		let
+		  #"Parameter (2)" = #"Sample file (2)" meta [IsParameterQuery = true, IsParameterQueryRequired = false, Type = type binary, BinaryIdentifier = #"Sample file (2)"]
+		in
+		  #"Parameter (2)"
+	lineageTag: 14cf7f94-c3d4-477c-8214-9f96fa3c7e45
+	queryGroup: Fact_interaction
+
+	annotation PBI_ResultType = Binary
+
+expression 'Sample file' =
+		let
+		  Source = Folder.Files("F:\data anylsis\Boot_camp\Lec2\Data\Data\Facts\FactWFMInterval"),
+		  #"Filtered hidden files" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+		  Navigation = #"Filtered hidden files"{0}[Content]
+		in
+		  Navigation
+	lineageTag: 94e065ca-4ace-4aea-ace7-8564b0551762
+	queryGroup: Fact_WFM
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample file' =
+		let
+		  Source = Csv.Document(Parameter, [Delimiter = ",", Columns = 31, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		  #"Promoted headers"
+	lineageTag: 582f8296-91a0-4639-bad1-24dce3b4d295
+	queryGroup: Fact_WFM
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform file' =
+		let
+		    Source = (Parameter as binary) => let
+		  Source = Csv.Document(Parameter, [Delimiter = ",", Columns = 31, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+		  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true])
+		in
+		  #"Promoted headers"
+		in
+		    Source
+	lineageTag: 1624d2de-6e1b-4563-92fc-1e5250cdb770
+	queryGroup: Fact_WFM
+
+	annotation PBI_ResultType = Function
+
+expression 'Sample file (2)' =
+		let
+		  Source = Folder.Files("F:\data anylsis\Boot_camp\Lec2\Data\Data\Facts\FactInteractions"),
+		  #"Filtered hidden files" = Table.SelectRows(Source, each [Attributes]?[Hidden]? <> true),
+		  Navigation = #"Filtered hidden files"{0}[Content]
+		in
+		  Navigation
+	lineageTag: 20775af1-1d21-406b-b4cd-18a55bd65d62
+	queryGroup: Fact_interaction
+
+	annotation PBI_ResultType = Binary
+
+expression 'Transform Sample file (2)' =
+		let
+		  Source = Excel.Workbook(#"Parameter (2)", null, true),
+		  Navigation = Source{[Item = "FactInteractions", Kind = "Sheet"]}[Data],
+		  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true])
+		in
+		  #"Promoted headers"
+	lineageTag: 80b2cabc-6351-43e6-87a2-55b552ce2b7d
+	queryGroup: Fact_interaction
+
+	annotation PBI_ResultType = Table
+
+expression 'Transform file (2)' =
+		let
+		    Source = (#"Parameter (2)" as binary) => let
+		  Source = Excel.Workbook(#"Parameter (2)", null, true),
+		  Navigation = Source{[Item = "FactInteractions", Kind = "Sheet"]}[Data],
+		  #"Promoted headers" = Table.PromoteHeaders(Navigation, [PromoteAllScalars = true])
+		in
+		  #"Promoted headers"
+		in
+		    Source
+	lineageTag: 6fc988c7-c4fe-44fa-986b-e65816776ab6
+	queryGroup: Fact_interaction
+
+	annotation PBI_ResultType = Function
+
