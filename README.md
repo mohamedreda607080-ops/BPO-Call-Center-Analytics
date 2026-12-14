@@ -1,15 +1,17 @@
-BPO Call Center Analytics | Power BI
+  BPO Call Center Analytics | Power BI
 
  Project Overview
 
- An end-to-end Business Intelligence project built using Microsoft Power BI to analyze BPO call center performance across operations, customer experience, quality assurance, and workforce management.
+An end-to-end Business Intelligence project built using Microsoft Power BI to analyze BPO call center performance across operations, customer experience, quality assurance, and workforce management.
 
- The project provides an integrated view of call center performance through four interactive dashboard pages, helping stakeholders monitor KPIs, evaluate service quality, and understand operational efficiency.
+The project provides an integrated view of call center performance through four interactive dashboard pages, helping stakeholders monitor KPIs, evaluate service quality, and understand operational efficiency.
 
-   Dashboard Pages
+  Dashboard Pages
 
   1. Overview
+
 Provides a high-level summary of overall call center performance, including:
+
 - Calls Offered
 - Calls Answered
 - Abandon Rate
@@ -17,8 +19,10 @@ Provides a high-level summary of overall call center performance, including:
 - Customer Satisfaction (CSAT)
 - Service Level
 
-### 2. Customer & Quality
+  2. Customer & Quality
+
 Focuses on customer experience and quality assurance:
+
 - Customer Satisfaction (CSAT)
 - Net Promoter Score (NPS)
 - Quality Score
@@ -27,7 +31,9 @@ Focuses on customer experience and quality assurance:
 - Quality Audit Coverage
 
   3. Workforce Management (WFM)
+
 Analyzes workforce planning and efficiency:
+
 - Schedule Adherence
 - Occupancy
 - Shrinkage
@@ -35,14 +41,17 @@ Analyzes workforce planning and efficiency:
 - Forecast WAPE
 
   4. Operations
+
 Monitors operational performance and service efficiency:
+
 - Answered Calls
 - Average Handle Time (AHT)
 - Abandon Rate
 - Service Level
 - Monthly and Channel Performance
 
- Tools & Technologies
+  Tools & Technologies
+
 - Microsoft Power BI
 - Power Query
 - DAX
@@ -51,10 +60,12 @@ Monitors operational performance and service efficiency:
 - TMDL
 
   Project Structure
--  Semantic Model: Data model, relationships, tables, and DAX measures.
--  Report: Four interactive dashboard pages and visualizations.
+
+- **Semantic Model:** Data model, relationships, tables, and DAX measures.
+- **Report:** Four interactive dashboard pages and visualizations.
 
   Key Skills Demonstrated
+
 - Data Transformation and Preparation
 - Data Modeling and Relationships
 - DAX Measures Development
@@ -62,8 +73,8 @@ Monitors operational performance and service efficiency:
 - Business Performance Analysis
 - Interactive Dashboard Development
 
-  Author
-  
+ Author
+
 Mohamed Reda
 
 [GitHub Profile](https://github.com/mohamedreda607080-ops)
