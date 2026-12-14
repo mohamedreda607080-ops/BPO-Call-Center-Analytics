@@ -50,6 +50,21 @@ Monitors operational performance and service efficiency:
 - Service Level
 - Monthly and Channel Performance
 
+ Dashboard Previews
+
+  1. Overview
+![Overview Dashboard](Screenshots/overview.png)
+
+  2. Customer & Quality
+![Customer & Quality Dashboard](Screenshots/customer-quality.png)
+
+  3. Workforce Management (WFM)
+![WFM Dashboard](Screenshots/wfm.png)
+
+  4. Operations
+![Operations Dashboard](Screenshots/operations.png)
+
+
   Tools & Technologies
 
 - Microsoft Power BI
@@ -61,8 +76,8 @@ Monitors operational performance and service efficiency:
 
   Project Structure
 
-- **Semantic Model:** Data model, relationships, tables, and DAX measures.
-- **Report:** Four interactive dashboard pages and visualizations.
+  - Semantic Model: Data model, relationships, tables, and DAX measures.
+  - Report: Four interactive dashboard pages and visualizations.
 
   Key Skills Demonstrated
 
