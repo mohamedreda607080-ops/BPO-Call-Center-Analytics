@@ -53,7 +53,7 @@ Monitors operational performance and service efficiency:
  Dashboard Previews
 
   1. Overview
-![Overview Dashboard](Screenshots/overview.png)
+![Overview Dashboard](Screenshots/Overview.png)
 
   2. Customer & Quality
 ![Customer & Quality Dashboard](Screenshots/customer-quality.png)
